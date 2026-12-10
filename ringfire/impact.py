@@ -5,8 +5,8 @@ Run:  uv run python -m ringfire.impact     (writes web/public/data/impact.json)
 Each of the 10 strongest quakes in our USGS catalogue is matched to the NOAA
 NCEI Significant Earthquake Database (public domain), which records deaths,
 damage and whether a tsunami followed. Matching uses date and place, because
-the two agencies give the same quake different IDs: same UTC day (or the next,
-for quakes near midnight) and less than 300 km apart.
+the two agencies give the same quake different IDs: within one UTC day either
+way (for quakes near midnight) and less than 300 km apart.
 """
 
 import json

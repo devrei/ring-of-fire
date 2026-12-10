@@ -1,7 +1,7 @@
 """Where every dataset comes from, and the licence that comes with it.
 
-Keeping the URLs and credits in one place means the README, the web app's
-credits line and the download script never disagree.
+The download scripts read the URLs from here. The README and the web app's
+credits line keep their own copies of the credits, so update them together.
 """
 
 from dataclasses import dataclass
@@ -16,7 +16,8 @@ class Source:
 
 
 # USGS FDSN event web service. It returns at most 20,000 events per request,
-# so we ask for one year at a time (about 8,500 quakes of magnitude 4.5+).
+# so we ask for one year at a time (about 7,000 quakes of magnitude 4.5+ a
+year; the busiest so far had 9,585).
 USGS_QUERY = "https://earthquake.usgs.gov/fdsnws/event/1/query"
 USGS_COUNT = "https://earthquake.usgs.gov/fdsnws/event/1/count"
 USGS_LIMIT = 20_000

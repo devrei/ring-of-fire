@@ -1,6 +1,7 @@
-// The referee for the AI's answer. The model never writes SQL: it fills in a
-// small JSON form, and this file decides whether that form is usable. Anything
-// wrong is reported back in words, so the model can correct itself once.
+// The referee for the AI's tool calls. The model never writes SQL: every tool
+// takes the same small filter form, and this file decides whether that form is
+// usable. Anything wrong goes back to the model in words, so it can correct
+// itself on its next turn.
 
 import { CATALOGUE_MIN_MAG, CATALOGUE_START, type Filter } from "../filter.ts";
 
