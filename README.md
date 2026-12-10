@@ -72,6 +72,14 @@ the current year again; it does not refresh automatically. For a static export,
 run `npm run build -- --webpack` from `web/`; the result is in `web/out/`.
 Building also needs network access for the existing Google font downloads.
 
+When building for deployment, set `SITE_URL` to the site's public address so
+link previews, canonical links and `sitemap.xml` use full addresses. On GitHub
+Pages, also set `BASE_PATH` to the repository path:
+
+```sh
+BASE_PATH=/ring-of-fire SITE_URL=https://<user>.github.io/ring-of-fire npm run build -- --webpack
+```
+
 ## Optional AI questions
 
 In the explorer, open **Ask agent** and choose Anthropic, OpenAI, OpenRouter,
