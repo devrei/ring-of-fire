@@ -1,0 +1,123 @@
+{
+ "meta": {
+  "title": "Ring of Fire: mga chart ng lindol",
+  "description": "Ang mga lindol sa buong mundo mula 2000, ipinapakita nang live sa browser gamit ang data ng USGS."
+ },
+ "header": {
+  "title": "Ring of Fire",
+  "intro": "Ang mga lindol sa buong mundo mula 2000, kinukuha nang live sa iyong browser: humigit-kumulang 190,000 totoong lindol mula sa katalogo ng USGS, at walang server.",
+  "language": "Wika"
+ },
+ "map": {
+  "title": "Bawat lindol na magnitude 5 pataas mula 2000",
+  "hint": "I-click ang isang tuldok, o pumili ng rehiyon, para makita ito nang detalyado. Ang mga putol-putol na linya ay hangganan ng mga tectonic plate.",
+  "region": "Rehiyon",
+  "world": "Buong mundo",
+  "showWorld": "Ipakita ang buong mundo",
+  "loading": "Nilo-load ang globo…",
+  "aria": "Globo ng mga lindol na magnitude 5 pataas mula 2000, may kulay ayon sa lalim, kasama ang mga hangganan ng tectonic plate",
+  "legend": "Paliwanag ng mapa",
+  "shallow": "Mababaw, 0–70 km",
+  "intermediate": "Katamtaman, 70–300 km",
+  "deep": "Malalim, 300 km pataas",
+  "larger": "Mas malaking tuldok = mas malakas na lindol",
+  "magnitude": "Magnitude {mag}",
+  "details": "{place} · {depth} km ang lalim · {date}"
+ },
+ "chart": {
+  "loading": "Nilo-load ang katalogo ng lindol…",
+  "error": "Hindi ma-load ang data: {message}",
+  "table": "Ipakita bilang talahanayan",
+  "count": "{n, plural, one {# lindol} other {# lindol}}",
+  "earthquakes": "Mga lindol"
+ },
+ "perYear": {
+  "title": "Mga lindol bawat taon, magnitude 4.5 pataas",
+  "titleIn": "Mga lindol bawat taon sa {region}, magnitude 4.5 pataas",
+  "note": "{where}, 2000 hanggang {last}. *Hindi pa tapos ang {year}.",
+  "worldwide": "Buong mundo",
+  "year": "Taon"
+ },
+ "regions": {
+  "title": "Pinakaaktibong rehiyon mula 2000",
+  "note": "Magnitude 4.5 pataas. Halos lahat ay nasa Pacific Ring of Fire. I-click ang isang bar para makita nang detalyado.",
+  "region": "Rehiyon"
+ },
+ "largest": {
+  "title": "Pinakamalalakas na lindol mula 2000",
+  "titleIn": "Pinakamalalakas na lindol sa {region} mula 2000",
+  "date": "Petsa (UTC)",
+  "magnitude": "Magnitude",
+  "depth": "Lalim",
+  "place": "Lugar",
+  "km": "{km} km"
+ },
+ "place": {
+  "near": "{km} km {dir} ng {town}, {country}",
+  "pair": "{rest}, {country}",
+  "dirs": {
+   "N": "N",
+   "NNE": "NNE",
+   "NE": "NE",
+   "ENE": "ENE",
+   "E": "E",
+   "ESE": "ESE",
+   "SE": "SE",
+   "SSE": "SSE",
+   "S": "S",
+   "SSW": "SSW",
+   "SW": "SW",
+   "WSW": "WSW",
+   "W": "W",
+   "WNW": "WNW",
+   "NW": "NW",
+   "NNW": "NNW"
+  }
+ },
+ "footer": {
+  "credits": "Data ng lindol: U.S. Geological Survey (public domain), magnitude 4.5 pataas. Mapa: Natural Earth (public domain). Hangganan ng mga plate: Peter Bird (2003), Hugo Ahlenius / Nordpil (ODC-BY 1.0).",
+  "review": "Isinalin ng makina, hindi pa nasusuri."
+ },
+ "impact": {
+  "title": "Epekto sa tao ng 10 pinakamalakas na lindol mula 2000",
+  "note": "Ang pinakamalakas ay hindi palaging pinakanakamamatay: ihambing ang mga namatay. Datos ng epekto: NOAA NCEI Significant Earthquake Database (public domain), kabuuan kasama ang tsunami.",
+  "deaths": "Namatay",
+  "damage": "Pinsala",
+  "tsunami": "Tsunami",
+  "yes": "Oo",
+  "no": "Hindi",
+  "none": "Walang tala",
+  "details": "Pahina ng USGS"
+ },
+ "ask": {
+  "title": "Magtanong sa earthquake agent",
+  "placeholder": "hal. Anong taon ang may pinakamaraming lindol sa Pilipinas?",
+  "button": "Itanong",
+  "working": "Hinahanap…",
+  "settings": "Mga setting ng AI",
+  "needKey": "Para makapagtanong, pumili ng provider at ilagay ang sarili mong key sa Mga setting ng AI. Hindi kailangan ng key ang Ollama sa sarili mong computer.",
+  "provider": "Provider",
+  "key": "API key",
+  "model": "Model",
+  "modelHint": "Ang pangalan ng model, ayon sa pagkakasulat ng provider mo",
+  "remember": "Tandaan sa device na ito",
+  "privacy": "Nananatili sa browser na ito ang key mo at ipinapadala lang sa provider na pipiliin mo. Walang server ang site na ito.",
+  "ollamaHelp": "Dapat tumatakbo ang Ollama sa computer na ito at pinapayagan ang site na ito (itakda ang OLLAMA_ORIGINS).",
+  "failed": "Hindi masagot: {reason}",
+  "steps": "Paano sumagot ang agent ({n} hakbang)",
+  "rows": "{n} row",
+  "try": "Subukan:",
+  "ex1": "Anong taon ang may pinakamaraming lindol sa Pilipinas?",
+  "ex2": "Ipakita ang malalakas na lindol malapit sa Japan mula 2020",
+  "ex3": "Ilan ang namatay sa pinakamalalakas na lindol mula 2000?",
+  "note": "Galing lang sa data ng page na ito ang mga sagot, sa pamamagitan ng mga tool na dapat gamitin ng agent."
+ },
+ "filters": {
+  "showing": "Ipinapakita",
+  "mag": "Magnitude {mag}+",
+  "from": "Mula {date}",
+  "to": "Hanggang {date}",
+  "remove": "Alisin: {what}",
+  "reset": "Ipakita lahat"
+ }
+}

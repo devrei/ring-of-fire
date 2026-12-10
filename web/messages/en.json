@@ -1,0 +1,123 @@
+{
+ "meta": {
+  "title": "Ring of Fire: earthquake charts",
+  "description": "The world's earthquakes since 2000, charted live in the browser from USGS data."
+ },
+ "header": {
+  "title": "Ring of Fire",
+  "intro": "The world's earthquakes since 2000, queried live in your browser: about 190,000 real earthquakes from the USGS catalogue, and no server.",
+  "language": "Language"
+ },
+ "map": {
+  "title": "Every earthquake of magnitude 5 and above since 2000",
+  "hint": "Click a dot, or pick a region, to drill into it. Dashed lines are tectonic plate boundaries.",
+  "region": "Region",
+  "world": "Whole world",
+  "showWorld": "Show whole world",
+  "loading": "Loading the globe…",
+  "aria": "Globe of earthquakes of magnitude 5 and above since 2000, coloured by depth, with tectonic plate boundaries",
+  "legend": "Map legend",
+  "shallow": "Shallow, 0–70 km",
+  "intermediate": "Intermediate, 70–300 km",
+  "deep": "Deep, 300 km and more",
+  "larger": "Larger dot = stronger earthquake",
+  "magnitude": "Magnitude {mag}",
+  "details": "{place} · {depth} km deep · {date}"
+ },
+ "chart": {
+  "loading": "Loading the earthquake catalogue…",
+  "error": "Could not load the data: {message}",
+  "table": "Show as table",
+  "count": "{n, plural, one {# earthquake} other {# earthquakes}}",
+  "earthquakes": "Earthquakes"
+ },
+ "perYear": {
+  "title": "Earthquakes per year, magnitude 4.5+",
+  "titleIn": "Earthquakes per year in {region}, magnitude 4.5+",
+  "note": "{where}, 2000 to {last}. *{year} is not over yet.",
+  "worldwide": "Worldwide",
+  "year": "Year"
+ },
+ "regions": {
+  "title": "Most active regions since 2000",
+  "note": "Magnitude 4.5 and above. Almost all sit on the Pacific Ring of Fire. Click a bar to drill in.",
+  "region": "Region"
+ },
+ "largest": {
+  "title": "Strongest earthquakes since 2000",
+  "titleIn": "Strongest earthquakes in {region} since 2000",
+  "date": "Date (UTC)",
+  "magnitude": "Magnitude",
+  "depth": "Depth",
+  "place": "Place",
+  "km": "{km} km"
+ },
+ "place": {
+  "near": "{km} km {dir} of {town}, {country}",
+  "pair": "{rest}, {country}",
+  "dirs": {
+   "N": "N",
+   "NNE": "NNE",
+   "NE": "NE",
+   "ENE": "ENE",
+   "E": "E",
+   "ESE": "ESE",
+   "SE": "SE",
+   "SSE": "SSE",
+   "S": "S",
+   "SSW": "SSW",
+   "SW": "SW",
+   "WSW": "WSW",
+   "W": "W",
+   "WNW": "WNW",
+   "NW": "NW",
+   "NNW": "NNW"
+  }
+ },
+ "footer": {
+  "credits": "Earthquake data: U.S. Geological Survey (public domain), magnitude 4.5 and above. Map: Natural Earth (public domain). Plate boundaries: Peter Bird (2003), Hugo Ahlenius / Nordpil (ODC-BY 1.0).",
+  "review": ""
+ },
+ "impact": {
+  "title": "Human impact of the 10 strongest earthquakes since 2000",
+  "note": "Strongest is not deadliest: compare the deaths. Impact figures: NOAA NCEI Significant Earthquake Database (public domain), totals including tsunamis.",
+  "deaths": "Deaths",
+  "damage": "Damage",
+  "tsunami": "Tsunami",
+  "yes": "Yes",
+  "no": "No",
+  "none": "None recorded",
+  "details": "USGS event page"
+ },
+ "ask": {
+  "title": "Ask the earthquake agent",
+  "placeholder": "e.g. Which year had the most earthquakes in the Philippines?",
+  "button": "Ask",
+  "working": "Looking it up…",
+  "settings": "AI settings",
+  "needKey": "To ask questions, choose a provider and add your own key in AI settings. Ollama on your own computer needs no key.",
+  "provider": "Provider",
+  "key": "API key",
+  "model": "Model",
+  "modelHint": "The model name, as your provider writes it",
+  "remember": "Remember on this device",
+  "privacy": "Your key stays in this browser and is sent only to the provider you choose. This site has no server.",
+  "ollamaHelp": "Ollama must be running on this computer and allow this site (set OLLAMA_ORIGINS).",
+  "failed": "Could not answer: {reason}",
+  "steps": "How the agent answered ({n} steps)",
+  "rows": "{n} rows",
+  "try": "Try:",
+  "ex1": "Which year had the most earthquakes in the Philippines?",
+  "ex2": "Show strong earthquakes near Japan since 2020",
+  "ex3": "How deadly were the strongest earthquakes since 2000?",
+  "note": "Answers come only from this page's data, through tools the agent must use."
+ },
+ "filters": {
+  "showing": "Showing",
+  "mag": "Magnitude {mag}+",
+  "from": "From {date}",
+  "to": "Until {date}",
+  "remove": "Remove: {what}",
+  "reset": "Show everything"
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "meta": {
+  "title": "Ring of Fire: gráficos de terremotos",
+  "description": "Los terremotos del mundo desde 2000, en gráficos en vivo en el navegador con datos del USGS."
+ },
+ "header": {
+  "title": "Ring of Fire",
+  "intro": "Los terremotos del mundo desde 2000, consultados en vivo en tu navegador: unos 190 000 terremotos reales del catálogo del USGS, sin servidor.",
+  "language": "Idioma"
+ },
+ "map": {
+  "title": "Todos los terremotos de magnitud 5 o más desde 2000",
+  "hint": "Haz clic en un punto o elige una región para ver el detalle. Las líneas discontinuas son los límites de las placas tectónicas.",
+  "region": "Región",
+  "world": "Todo el mundo",
+  "showWorld": "Ver todo el mundo",
+  "loading": "Cargando el globo…",
+  "aria": "Globo con los terremotos de magnitud 5 o más desde 2000, coloreados por profundidad, con los límites de las placas tectónicas",
+  "legend": "Leyenda del mapa",
+  "shallow": "Superficiales, 0–70 km",
+  "intermediate": "Intermedios, 70–300 km",
+  "deep": "Profundos, 300 km o más",
+  "larger": "Punto más grande = terremoto más fuerte",
+  "magnitude": "Magnitud {mag}",
+  "details": "{place} · {depth} km de profundidad · {date}"
+ },
+ "chart": {
+  "loading": "Cargando el catálogo de terremotos…",
+  "error": "No se pudieron cargar los datos: {message}",
+  "table": "Ver como tabla",
+  "count": "{n, plural, one {# terremoto} other {# terremotos}}",
+  "earthquakes": "Terremotos"
+ },
+ "perYear": {
+  "title": "Terremotos por año, magnitud 4,5 o más",
+  "titleIn": "Terremotos por año en {region}, magnitud 4,5 o más",
+  "note": "{where}, de 2000 al {last}. *{year} aún no ha terminado.",
+  "worldwide": "Todo el mundo",
+  "year": "Año"
+ },
+ "regions": {
+  "title": "Regiones más activas desde 2000",
+  "note": "Magnitud 4,5 o más. Casi todas están en el Anillo de Fuego del Pacífico. Haz clic en una barra para ver el detalle.",
+  "region": "Región"
+ },
+ "largest": {
+  "title": "Terremotos más fuertes desde 2000",
+  "titleIn": "Terremotos más fuertes en {region} desde 2000",
+  "date": "Fecha (UTC)",
+  "magnitude": "Magnitud",
+  "depth": "Profundidad",
+  "place": "Lugar",
+  "km": "{km} km"
+ },
+ "place": {
+  "near": "a {km} km al {dir} de {town}, {country}",
+  "pair": "{rest}, {country}",
+  "dirs": {
+   "N": "N",
+   "NNE": "NNE",
+   "NE": "NE",
+   "ENE": "ENE",
+   "E": "E",
+   "ESE": "ESE",
+   "SE": "SE",
+   "SSE": "SSE",
+   "S": "S",
+   "SSW": "SSO",
+   "SW": "SO",
+   "WSW": "OSO",
+   "W": "O",
+   "WNW": "ONO",
+   "NW": "NO",
+   "NNW": "NNO"
+  }
+ },
+ "footer": {
+  "credits": "Datos de terremotos: Servicio Geológico de EE. UU. (dominio público), magnitud 4,5 o más. Mapa: Natural Earth (dominio público). Límites de placas: Peter Bird (2003), Hugo Ahlenius / Nordpil (ODC-BY 1.0).",
+  "review": "Traducción automática, aún sin revisar."
+ },
+ "impact": {
+  "title": "Impacto humano de los 10 terremotos más fuertes desde 2000",
+  "note": "El más fuerte no es el más mortífero: compara las muertes. Cifras de impacto: base de datos de terremotos significativos de NOAA NCEI (dominio público), totales con tsunamis incluidos.",
+  "deaths": "Muertes",
+  "damage": "Daños",
+  "tsunami": "Tsunami",
+  "yes": "Sí",
+  "no": "No",
+  "none": "Sin registro",
+  "details": "Página del evento en el USGS"
+ },
+ "ask": {
+  "title": "Pregunta al agente de terremotos",
+  "placeholder": "p. ej., ¿Qué año tuvo más terremotos en Filipinas?",
+  "button": "Preguntar",
+  "working": "Buscando…",
+  "settings": "Ajustes de IA",
+  "needKey": "Para preguntar, elige un proveedor y añade tu propia clave en Ajustes de IA. Ollama en tu propio ordenador no necesita clave.",
+  "provider": "Proveedor",
+  "key": "Clave de API",
+  "model": "Modelo",
+  "modelHint": "El nombre del modelo, como lo escribe tu proveedor",
+  "remember": "Recordar en este dispositivo",
+  "privacy": "Tu clave se queda en este navegador y solo se envía al proveedor que elijas. Este sitio no tiene servidor.",
+  "ollamaHelp": "Ollama debe estar en marcha en este ordenador y permitir este sitio (configura OLLAMA_ORIGINS).",
+  "failed": "No se pudo responder: {reason}",
+  "steps": "Cómo respondió el agente ({n} pasos)",
+  "rows": "{n} filas",
+  "try": "Prueba:",
+  "ex1": "¿Qué año tuvo más terremotos en Filipinas?",
+  "ex2": "Muestra los terremotos fuertes cerca de Japón desde 2020",
+  "ex3": "¿Cuántas muertes causaron los terremotos más fuertes desde 2000?",
+  "note": "Las respuestas salen solo de los datos de esta página, mediante herramientas que el agente debe usar."
+ },
+ "filters": {
+  "showing": "Mostrando",
+  "mag": "Magnitud {mag}+",
+  "from": "Desde {date}",
+  "to": "Hasta {date}",
+  "remove": "Quitar: {what}",
+  "reset": "Mostrar todo"
+ }
+}

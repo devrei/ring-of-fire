@@ -1,0 +1,123 @@
+{
+ "meta": {
+  "title": "Ring of Fire: 지진 차트",
+  "description": "2000년 이후 전 세계 지진을 USGS 데이터로 브라우저에서 바로 보여 주는 차트."
+ },
+ "header": {
+  "title": "Ring of Fire",
+  "intro": "2000년 이후 전 세계의 지진을 브라우저에서 실시간으로 조회합니다. 서버 없이, USGS 목록의 실제 지진 약 19만 건을 사용합니다.",
+  "language": "언어"
+ },
+ "map": {
+  "title": "2000년 이후 규모 5 이상의 모든 지진",
+  "hint": "점을 클릭하거나 지역을 선택해 자세히 보세요. 점선은 지각판 경계입니다.",
+  "region": "지역",
+  "world": "전 세계",
+  "showWorld": "전 세계 보기",
+  "loading": "지구본을 불러오는 중…",
+  "aria": "2000년 이후 규모 5 이상 지진을 깊이별 색으로 표시하고 지각판 경계를 함께 보여 주는 지구본",
+  "legend": "지도 범례",
+  "shallow": "얕은 지진, 0–70km",
+  "intermediate": "중간 깊이, 70–300km",
+  "deep": "깊은 지진, 300km 이상",
+  "larger": "점이 클수록 강한 지진",
+  "magnitude": "규모 {mag}",
+  "details": "{place} · 깊이 {depth}km · {date}"
+ },
+ "chart": {
+  "loading": "지진 목록을 불러오는 중…",
+  "error": "데이터를 불러오지 못했습니다: {message}",
+  "table": "표로 보기",
+  "count": "{n, plural, other {지진 #건}}",
+  "earthquakes": "지진 수"
+ },
+ "perYear": {
+  "title": "연도별 지진 수, 규모 4.5 이상",
+  "titleIn": "{region}의 연도별 지진 수, 규모 4.5 이상",
+  "note": "{where}, 2000년부터 {last}까지. *{year}년은 아직 끝나지 않았습니다.",
+  "worldwide": "전 세계",
+  "year": "연도"
+ },
+ "regions": {
+  "title": "2000년 이후 지진이 가장 많은 지역",
+  "note": "규모 4.5 이상. 거의 모두 환태평양 조산대(불의 고리)에 있습니다. 막대를 클릭해 자세히 보세요.",
+  "region": "지역"
+ },
+ "largest": {
+  "title": "2000년 이후 가장 강한 지진",
+  "titleIn": "2000년 이후 {region}에서 가장 강한 지진",
+  "date": "날짜 (UTC)",
+  "magnitude": "규모",
+  "depth": "깊이",
+  "place": "위치",
+  "km": "{km}km"
+ },
+ "place": {
+  "near": "{country} {town} {dir}쪽 {km}km",
+  "pair": "{country} {rest}",
+  "dirs": {
+   "N": "북",
+   "NNE": "북북동",
+   "NE": "북동",
+   "ENE": "동북동",
+   "E": "동",
+   "ESE": "동남동",
+   "SE": "남동",
+   "SSE": "남남동",
+   "S": "남",
+   "SSW": "남남서",
+   "SW": "남서",
+   "WSW": "서남서",
+   "W": "서",
+   "WNW": "서북서",
+   "NW": "북서",
+   "NNW": "북북서"
+  }
+ },
+ "footer": {
+  "credits": "지진 데이터: 미국 지질조사국(USGS, 퍼블릭 도메인), 규모 4.5 이상. 지도: Natural Earth(퍼블릭 도메인). 판 경계: Peter Bird(2003), Hugo Ahlenius / Nordpil(ODC-BY 1.0).",
+  "review": "기계 번역 초안이며 아직 검토되지 않았습니다."
+ },
+ "impact": {
+  "title": "2000년 이후 가장 강한 지진 10건의 인명·재산 피해",
+  "note": "가장 강한 지진이 가장 치명적인 것은 아닙니다. 사망자 수를 비교해 보세요. 피해 수치: NOAA NCEI 주요 지진 데이터베이스(퍼블릭 도메인), 쓰나미 피해 포함 합계.",
+  "deaths": "사망자",
+  "damage": "재산 피해",
+  "tsunami": "쓰나미",
+  "yes": "있음",
+  "no": "없음",
+  "none": "기록 없음",
+  "details": "USGS 지진 정보"
+ },
+ "ask": {
+  "title": "지진 에이전트에게 물어보기",
+  "placeholder": "예: 필리핀에서 지진이 가장 많았던 해는?",
+  "button": "질문",
+  "working": "찾는 중…",
+  "settings": "AI 설정",
+  "needKey": "질문하려면 AI 설정에서 제공자를 고르고 본인의 키를 입력하세요. 내 컴퓨터의 Ollama는 키가 필요 없습니다.",
+  "provider": "제공자",
+  "key": "API 키",
+  "model": "모델",
+  "modelHint": "제공자가 쓰는 모델 이름",
+  "remember": "이 기기에 저장",
+  "privacy": "키는 이 브라우저에만 있고, 선택한 제공자에게만 전송됩니다. 이 사이트에는 서버가 없습니다.",
+  "ollamaHelp": "이 컴퓨터에서 Ollama가 실행 중이어야 하며 이 사이트를 허용해야 합니다(OLLAMA_ORIGINS 설정).",
+  "failed": "답할 수 없습니다: {reason}",
+  "steps": "에이전트가 답한 과정 ({n}단계)",
+  "rows": "{n}행",
+  "try": "예시:",
+  "ex1": "필리핀에서 지진이 가장 많았던 해는?",
+  "ex2": "2020년 이후 일본 근처의 강한 지진을 보여 줘",
+  "ex3": "2000년 이후 가장 강한 지진들로 얼마나 많은 사람이 사망했나요?",
+  "note": "답은 에이전트가 반드시 사용하는 도구를 통해 이 페이지의 데이터에서만 나옵니다."
+ },
+ "filters": {
+  "showing": "표시 중",
+  "mag": "규모 {mag} 이상",
+  "from": "{date}부터",
+  "to": "{date}까지",
+  "remove": "제거: {what}",
+  "reset": "모두 보기"
+ }
+}
