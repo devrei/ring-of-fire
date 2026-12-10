@@ -8,6 +8,8 @@ import { ThemeControl } from "./ThemeControl";
 export type SiteSection = "home" | "reports" | "charts" | "countries" | "caseStudy";
 export type SiteLabels = {
   navigation: string;
+  /** "Skip to main content": the header's first link, for keyboard users. */
+  skip: string;
   home: string;
   reports: string;
   charts: string;
@@ -33,6 +35,7 @@ export function SiteHeader(props: {
   ];
   return (
     <header className={styles.header}>
+      <a href="#main" className="skip-link">{labels.skip}</a>
       <div className={styles.top}>
         <Link href="/" className={styles.brand} aria-label="Ring of Fire home">
           <span className={styles.brandMark} aria-hidden="true" />

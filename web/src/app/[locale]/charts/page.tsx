@@ -20,7 +20,7 @@ export default async function ChartsPage({ params }: PageProps<"/[locale]/charts
   const t = await getTranslations();
   const review = t("footer.review");
   const labels = {
-    navigation: t("nav.label"), home: t("nav.home"), reports: t("nav.reports"),
+    navigation: t("nav.label"), skip: t("nav.skip"), home: t("nav.home"), reports: t("nav.reports"),
     charts: t("nav.charts"), countries: t("nav.countries"), caseStudy: t("nav.caseStudy"),
   };
   return (
@@ -30,7 +30,7 @@ export default async function ChartsPage({ params }: PageProps<"/[locale]/charts
         theme={{ label: t("theme.label"), system: t("theme.system"), light: t("theme.light"), dark: t("theme.dark") }}
         share={{ label: t("share.label"), title: t("share.title"), copied: t("share.copied"), failed: t("share.failed") }}
       />
-      <main className={styles.page}>
+      <main id="main" className={styles.page}>
         <header className={styles.header}>
           <div>
             <h1 className={styles.title}>{t("chartsPage.title")}</h1>

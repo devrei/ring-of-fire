@@ -145,6 +145,7 @@
  },
  "nav": {
   "label": "Secciones del proyecto",
+  "skip": "Saltar al contenido principal",
     "home": "Inicio",
   "reports": "Informes en vivo",
   "charts": "Gráficos y exportaciones",

@@ -145,8 +145,9 @@
  },
  "nav": {
   "label": "Project sections",
-    "home": "Home",
-    "reports": "Live demo",
+  "skip": "Skip to main content",
+  "home": "Home",
+  "reports": "Live demo",
   "charts": "Charts & exports",
   "countries": "Countries",
   "caseStudy": "Recruiter case study"

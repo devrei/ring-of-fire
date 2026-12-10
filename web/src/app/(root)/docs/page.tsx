@@ -53,6 +53,7 @@ const decisions = [
 
 const siteLabels = {
   navigation: "Project sections",
+  skip: "Skip to main content",
   home: "Home",
   reports: "Live demo",
   charts: "Charts & exports",
@@ -78,7 +79,7 @@ export default function DocsPage() {
   return (
     <>
       <SiteHeader locale="en" active="caseStudy" labels={siteLabels} theme={themeLabels} share={shareLabels} />
-      <main className={styles.page}>
+      <main id="main" className={styles.page}>
       <header className={styles.hero}>
         <div className={styles.heroMain}>
           <p className={styles.eyebrow}>Product engineering case study</p>
@@ -219,12 +220,11 @@ export default function DocsPage() {
             same filter checker as the manual interface, and the loop stops after six rounds.
           </p>
         </div>
-        <div className={styles.toolList} aria-label="Available AI tools">
-          <code>count_earthquakes</code>
-          <code>strongest_earthquakes</code>
-          <code>human_impact</code>
-          <code>show_on_map</code>
-        </div>
+        <ul className={styles.toolList} aria-label="Available AI tools">
+          {["count_earthquakes", "strongest_earthquakes", "human_impact", "show_on_map"].map((tool) => (
+            <li key={tool}><code>{tool}</code></li>
+          ))}
+        </ul>
       </section>
 
       <section className={styles.skillsSection}>

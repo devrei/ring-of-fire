@@ -16,3 +16,31 @@ body {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* A visible keyboard focus ring everywhere. :where() adds no specificity,
+   so a component's own focus style still wins. */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+/* First stop for keyboard users: jumps past the header to the page content.
+   Hidden until it has focus. */
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--text-primary);
+  color: var(--surface-0);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+  outline-color: var(--depth-1);
+}

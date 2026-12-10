@@ -2,21 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { SiteFooter } from "@/components/SiteFooter";
+import { LANGUAGES, routing } from "@/i18n/routing";
 import { SiteHeader } from "@/components/SiteHeader";
 
 import styles from "./page.module.css";
 
-const languages = [
-  ["en", "English"],
-  ["es", "Español"],
-  ["fil", "Filipino"],
-  ["ko", "한국어"],
-  ["ar", "العربية"],
-  ["hi", "हिन्दी"],
-] as const;
-
 const siteLabels = {
   navigation: "Project sections",
+  skip: "Skip to main content",
   home: "Home",
   reports: "Live demo",
   charts: "Charts & exports",
@@ -42,7 +35,7 @@ export default function LandingPage() {
   return (
     <>
       <SiteHeader locale="en" active="home" labels={siteLabels} theme={themeLabels} share={shareLabels} />
-      <main className={styles.page}>
+      <main id="main" className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>USGS earthquake catalogue · 2000—today</p>
@@ -60,7 +53,7 @@ export default function LandingPage() {
               What is inside
             </a>
           </div>
-          <dl className={styles.stats} aria-label="Project facts">
+          <dl className={styles.stats}>
             <div>
               <dt>~190k</dt>
               <dd>recorded earthquakes</dd>
@@ -135,9 +128,11 @@ export default function LandingPage() {
           <h2 id="language-heading">Open the explorer</h2>
         </div>
         <div className={styles.languages}>
-          {languages.map(([locale, label]) => (
-            <Link key={locale} href={`/${locale}/`} lang={locale}>
-              {label}
+          {routing.locales.map((locale) => (
+            <Link key={locale} href={`/${locale}/`} hrefLang={locale}>
+              {/* Each name in its own language and direction (Arabic reads right to left);
+                  the arrow stays on the same side for every row. */}
+              <span lang={locale} dir={LANGUAGES[locale].dir}>{LANGUAGES[locale].name}</span>
               <span aria-hidden="true">→</span>
             </Link>
           ))}
