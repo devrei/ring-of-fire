@@ -15,6 +15,9 @@ your browser without an application server.
 - Ask an optional AI agent questions about the catalogue. The agent can call
   four checked data tools rather than run arbitrary SQL.
 - Use the explorer in English, Spanish, Filipino, Korean, Arabic or Hindi.
+- Share any page; links open in the sender's language with a preview card.
+
+The site's **How it works** page (`/docs/`) explains the design for visitors.
 
 ## How it works
 
@@ -89,9 +92,9 @@ provider. The key stays in browser memory unless you choose to remember it on
 the device. Ollama runs on your computer and requires its origin settings to
 allow the site.
 
-Questions and API keys are limited to 100 characters. Keys must also be
+Questions are limited to 100 characters and API keys to 256. Keys must also be
 non-empty and contain no whitespace; the provider checks whether a key is
-valid. Some valid provider keys may exceed this limit and will be rejected.
+valid.
 
 ## Tests
 
@@ -118,11 +121,16 @@ repository is on GitHub.
   public-domain earthquake records. The dataset includes events of magnitude
   4.5 and above; the map displays magnitude 5 and above.
 - [NOAA NCEI Significant Earthquake Database](https://www.ngdc.noaa.gov/hazel/view/hazards/earthquake/search):
-  public-domain impact data. Records are matched by date and location, so
-  matches and missing impact figures should be interpreted with care.
+  public-domain impact data for the ten strongest earthquakes. Records are
+  matched by date, distance and magnitude, so matches and missing impact
+  figures should be interpreted with care.
 - [Natural Earth](https://www.naturalearthdata.com/): public-domain land and
   borders. [PB2002 plate boundaries](https://github.com/fraxen/tectonicplates):
   Peter Bird (2003), Hugo Ahlenius / Nordpil, ODC-BY 1.0.
+
+Regions come from USGS place names. Postal codes such as "CA" are spelled out,
+but a few named earthquakes with no country in their name (for example "2004
+Great Sumatra-Andaman Islands Earthquake") form their own region.
 
 The site uses a snapshot, not a live warning feed. Coverage and data quality
 vary by location and time. The AI can make mistakes even when using the data
