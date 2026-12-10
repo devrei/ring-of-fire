@@ -99,6 +99,7 @@
   "title": "Pregunta al agente de terremotos",
   "launcher": "Preguntar al agente",
   "close": "Cerrar el agente de terremotos",
+  "browserOnly": "Chat de IA solo en el navegador. Este sitio no tiene servidor de aplicaciones; tu navegador se conecta directamente con el proveedor de IA que elijas.",
   "placeholder": "p. ej., ¿Qué año tuvo más terremotos en Filipinas?",
   "button": "Preguntar",
   "working": "Buscando…",

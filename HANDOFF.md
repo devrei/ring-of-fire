@@ -397,6 +397,9 @@ and Charts & exports routes.
 
 - A fixed, localized chat launcher opens the agent in a right-side modal
   drawer, keeping the earthquake feed, map, charts, and tables visually primary.
+- A prominent localized notice identifies it as browser-only AI chat, states
+  that the site has no application server, and explains that the browser
+  connects directly to the visitor's chosen AI provider.
 - The native `dialog` element supplies focus trapping, Escape-to-close, modal
   semantics, and focus return to the launcher. A visible close control and
   labelled backdrop are included.

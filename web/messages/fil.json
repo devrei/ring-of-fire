@@ -99,6 +99,7 @@
   "title": "Magtanong sa earthquake agent",
   "launcher": "Magtanong sa agent",
   "close": "Isara ang earthquake agent",
+  "browserOnly": "Browser-only na AI chat. Walang application server ang site na ito; direktang kumokonekta ang browser mo sa AI provider na pipiliin mo.",
   "placeholder": "hal. Anong taon ang may pinakamaraming lindol sa Pilipinas?",
   "button": "Itanong",
   "working": "Hinahanap…",

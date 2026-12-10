@@ -46,6 +46,7 @@ export function AgentDrawer(props: { regions: string[]; onShow: (filter: Filter)
         <div className={styles.header}>
           <div>
             <h2 id="earthquake-agent-title">{t("title")}</h2>
+            <p className={styles.browserOnly}>{t("browserOnly")}</p>
             <p>{t("note")}</p>
           </div>
           <button type="button" className={styles.close} aria-label={t("close")} onClick={() => dialog.current?.close()}>

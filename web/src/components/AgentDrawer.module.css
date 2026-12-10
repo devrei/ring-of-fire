@@ -71,6 +71,18 @@
   font-size: var(--text-sm);
 }
 
+.header .browserOnly {
+  display: inline-flex;
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--series-1) 35%, var(--line));
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--series-1) 10%, var(--surface-1));
+  color: var(--text-primary);
+  font-weight: 650;
+  line-height: 1.45;
+}
+
 .close {
   display: grid;
   flex: none;

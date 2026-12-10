@@ -99,6 +99,7 @@
   "title": "Ask the earthquake agent",
   "launcher": "Ask agent",
   "close": "Close earthquake agent",
+  "browserOnly": "Browser-only AI chat. This site has no application server; your browser connects directly to the AI provider you choose.",
   "placeholder": "e.g. Which year had the most earthquakes in the Philippines?",
   "button": "Ask",
   "working": "Looking it up…",
