@@ -28,6 +28,7 @@ export default async function CountriesPage({ params }: PageProps<"/[locale]/cou
       <SiteHeader
         locale={locale} active="countries" labels={labels} languageLabel={t("header.language")}
         theme={{ label: t("theme.label"), system: t("theme.system"), light: t("theme.light"), dark: t("theme.dark") }}
+        share={{ label: t("share.label"), title: t("share.title"), copied: t("share.copied"), failed: t("share.failed") }}
       />
       <main className={styles.page}>
         <header className={styles.header}>

@@ -24,6 +24,13 @@ const siteLabels = {
   caseStudy: "Recruiter case study",
 };
 
+const shareLabels = {
+  label: "Share",
+  title: "Share this page",
+  copied: "Link copied",
+  failed: "Couldn't copy the link",
+};
+
 const themeLabels = {
   label: "Colour theme",
   system: "Use system theme",
@@ -34,7 +41,7 @@ const themeLabels = {
 export default function LandingPage() {
   return (
     <>
-      <SiteHeader locale="en" active="home" labels={siteLabels} theme={themeLabels} />
+      <SiteHeader locale="en" active="home" labels={siteLabels} theme={themeLabels} share={shareLabels} />
       <main className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.heroCopy}>

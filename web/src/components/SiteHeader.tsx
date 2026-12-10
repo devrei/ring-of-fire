@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { LanguagePicker } from "./LanguagePicker";
+import { ShareButton, type ShareLabels } from "./ShareButton";
 import styles from "./SiteHeader.module.css";
 import { ThemeControl } from "./ThemeControl";
 
@@ -19,6 +20,7 @@ export function SiteHeader(props: {
   active: SiteSection;
   labels: SiteLabels;
   theme: { label: string; system: string; light: string; dark: string };
+  share: ShareLabels;
   languageLabel?: string;
 }) {
   const { locale, active, labels } = props;
@@ -37,6 +39,7 @@ export function SiteHeader(props: {
           Ring of Fire
         </Link>
         <div className={styles.controls}>
+          <ShareButton labels={props.share} />
           <ThemeControl
             label={props.theme.label}
             labels={{ system: props.theme.system, light: props.theme.light, dark: props.theme.dark }}
