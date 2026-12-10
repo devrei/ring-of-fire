@@ -1,0 +1,80 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.mapTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.flag {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.toolbar label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.toolbar select {
+  height: var(--control-height);
+  max-width: min(24rem, 70vw);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface-1);
+  color: var(--text-primary);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.stats div {
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface-0);
+}
+
+.stats dt,
+.loading {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.stats dd {
+  margin-top: var(--space-1);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.map {
+  height: 34rem;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--surface-0);
+}
+
+@media (max-width: 48rem) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .map { height: 28rem; }
+}
+
+@media (max-width: 30rem) {
+  .stats { grid-template-columns: 1fr; }
+}
