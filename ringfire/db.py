@@ -19,10 +19,12 @@ DB = pathlib.Path("data/quakes.duckdb")
 
 # USGS "place" looks like "92 km S of Lakatoro, Vanuatu" or "southern Mid-Atlantic
 # Ridge". The text after the last comma is the country or region when there is
-# a comma; otherwise the whole string is a region name.
+# a comma; otherwise the whole string is a region name. Notable quakes get a
+# name ("2010 Maule, Chile Earthquake"), so a trailing "Earthquake" is dropped.
 REGION_SQL = """
     CASE WHEN place LIKE '%,%'
-         THEN trim(regexp_extract(place, ',([^,]*)$', 1))
+         THEN trim(regexp_replace(regexp_extract(place, ',([^,]*)$', 1),
+                                  '\\s+earthquake( sequence)?$', '', 'i'))
          ELSE trim(regexp_replace(place, '^\\d+ km [NSEW]+ of ', ''))
     END
 """
