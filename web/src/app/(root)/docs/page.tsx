@@ -3,14 +3,18 @@ import Link from "next/link";
 
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { pageMetadata } from "@/lib/site";
 
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Ring of Fire case study — data, product and AI engineering",
   description:
     "A recruiter-focused case study of Ring of Fire: a multilingual, browser-native earthquake explorer built from real USGS data.",
-};
+  path: "docs/",
+  locale: "en",
+  localized: false,
+});
 
 const architecture = [
   ["01", "Acquire", "Python fetches annual USGS earthquake records and source geography."],

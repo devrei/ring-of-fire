@@ -8,6 +8,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { LANGUAGES, routing } from "@/i18n/routing";
 import { ThemeBoot } from "@/components/ThemeBoot";
+import { pageMetadata } from "@/lib/site";
 
 const latin = Geist({ variable: "--font-latin", subsets: ["latin"] });
 // One extra font per script; a page only links the one its language needs.
@@ -24,7 +25,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
-  return { title: t("title"), description: t("description") };
+  return pageMetadata({ title: t("title"), description: t("description"), path: "", locale });
 }
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {

@@ -4,13 +4,14 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ChartsExplorer } from "@/components/ChartsExplorer";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { pageMetadata } from "@/lib/site";
 
 import styles from "../page.module.css";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/charts">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "chartsPage" });
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return pageMetadata({ title: t("metaTitle"), description: t("metaDescription"), path: "charts/", locale });
 }
 
 export default async function ChartsPage({ params }: PageProps<"/[locale]/charts">) {

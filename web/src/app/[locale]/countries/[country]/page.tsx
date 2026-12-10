@@ -6,6 +6,7 @@ import { CountryExplorer } from "@/components/CountryExplorer";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { COUNTRIES, countryByCode, countryName } from "@/lib/countries";
+import { pageMetadata } from "@/lib/site";
 
 import styles from "../../page.module.css";
 
@@ -19,7 +20,12 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/countrie
   if (!country) return {};
   const t = await getTranslations({ locale, namespace: "country" });
   const name = countryName(country.code, locale);
-  return { title: t("detailMetaTitle", { country: name }), description: t("detailMetaDescription", { country: name }) };
+  return pageMetadata({
+    title: t("detailMetaTitle", { country: name }),
+    description: t("detailMetaDescription", { country: name }),
+    path: `countries/${country.code}/`,
+    locale,
+  });
 }
 
 export default async function CountryPage({ params }: PageProps<"/[locale]/countries/[country]">) {

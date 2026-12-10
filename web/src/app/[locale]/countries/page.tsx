@@ -4,13 +4,14 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CountryDirectory } from "@/components/CountryDirectory";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { pageMetadata } from "@/lib/site";
 
 import styles from "../page.module.css";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/countries">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "country" });
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return pageMetadata({ title: t("metaTitle"), description: t("metaDescription"), path: "countries/", locale });
 }
 
 export default async function CountriesPage({ params }: PageProps<"/[locale]/countries">) {
