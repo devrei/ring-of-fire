@@ -362,3 +362,28 @@ footer, and active navigation state on the landing, English demo, charts,
 country directory, Japan detail, Arabic RTL, and recruiter routes. The prior
 development server was no longer running after the build, so interactive
 responsive navigation remains a manual browser check.
+
+## Calendar heatmap — 2026-12-10
+
+Added a daily earthquake calendar to the existing localized Charts & exports
+area at `/{locale}/charts/`.
+
+- A year selector covers every catalogue year from 2000 through the current
+  year; daily cells use a five-step activity scale based on matching event
+  counts.
+- The heatmap follows the shared region, magnitude, and date filters. Selecting
+  an active day applies that date to every chart, table, preview, and export.
+- Each active cell has a localized keyboard-focusable label with the full date,
+  event count, strongest magnitude, and median depth.
+- A collapsible monthly table provides exact earthquake and active-day totals
+  as a non-visual alternative to the colour scale.
+- Calendar UI copy is localized in English, Spanish, Filipino, Korean, Arabic,
+  and Hindi. The time grid remains left-to-right in every locale while labels
+  follow the page language.
+- Pure helpers validate the year-bounded SQL, leap-day placement, activity
+  levels, and year ordering.
+
+Validation: all translation JSON parsed, lint passed without warnings, 36/36
+tests passed, `git diff --check` passed, and the webpack production build
+generated all 665 static pages. Interactive tooltip, horizontal-scroll, and
+day-selection review remain manual browser QA.

@@ -152,6 +152,22 @@
   "filtersTitle": "Chart selection",
   "filtersNote": "The charts, table, previews, and downloads all use the same active filters."
  },
+ "calendar": {
+  "title": "Earthquakes by day",
+  "note": "A calendar heatmap of the active selection. Select a day to filter every chart, table, and export to that date.",
+  "year": "Calendar year",
+  "legend": "Daily earthquake activity",
+  "less": "Less",
+  "more": "More",
+  "loading": "Loading calendar activity…",
+  "error": "Could not load calendar activity: {message}",
+  "dayLabel": "{date}: {count, plural, one {# earthquake} other {# earthquakes}}; strongest magnitude {magnitude}; median depth {depth} km",
+  "noEvents": "{date}: no matching earthquakes",
+  "table": "Show monthly summary",
+  "month": "Month",
+  "events": "Earthquakes",
+  "activeDays": "Active days"
+ },
  "country": {
   "metaTitle": "Ring of Fire: country earthquake maps",
   "metaDescription": "Explore independently focused earthquake maps for countries represented in the USGS catalogue.",

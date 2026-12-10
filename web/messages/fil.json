@@ -152,6 +152,22 @@
   "filtersTitle": "Pipiliin sa chart",
   "filtersNote": "Iisang aktibong filter ang ginagamit ng mga chart, table, preview, at download."
  },
+ "calendar": {
+  "title": "Mga lindol bawat araw",
+  "note": "Calendar heatmap ng aktibong seleksyon. Pumili ng araw para i-filter ang lahat ng chart, table, at export.",
+  "year": "Taon ng kalendaryo",
+  "legend": "Araw-araw na aktibidad ng lindol",
+  "less": "Mas kaunti",
+  "more": "Mas marami",
+  "loading": "Nilo-load ang aktibidad sa kalendaryo…",
+  "error": "Hindi ma-load ang kalendaryo: {message}",
+  "dayLabel": "{date}: {count} lindol; pinakamalakas na magnitude {magnitude}; median na lalim {depth} km",
+  "noEvents": "{date}: walang katugmang lindol",
+  "table": "Ipakita ang buwanang buod",
+  "month": "Buwan",
+  "events": "Mga lindol",
+  "activeDays": "Mga araw na aktibo"
+ },
  "country": {
   "metaTitle": "Ring of Fire: mga mapa ng lindol bawat bansa",
   "metaDescription": "Tingnan ang hiwalay na mapa ng lindol para sa mga bansang nasa katalogo ng USGS.",

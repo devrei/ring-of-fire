@@ -152,6 +152,22 @@
   "filtersTitle": "차트 선택",
   "filtersNote": "차트, 표, 미리보기와 다운로드에 동일한 활성 필터가 적용됩니다."
  },
+ "calendar": {
+  "title": "일별 지진",
+  "note": "현재 선택 항목의 달력 히트맵입니다. 날짜를 선택하면 모든 차트, 표 및 내보내기가 해당 날짜로 필터링됩니다.",
+  "year": "연도",
+  "legend": "일별 지진 활동",
+  "less": "적음",
+  "more": "많음",
+  "loading": "달력 활동을 불러오는 중…",
+  "error": "달력 활동을 불러오지 못했습니다: {message}",
+  "dayLabel": "{date}: 지진 {count}건; 최대 규모 {magnitude}; 중앙 깊이 {depth}km",
+  "noEvents": "{date}: 일치하는 지진 없음",
+  "table": "월별 요약 보기",
+  "month": "월",
+  "events": "지진",
+  "activeDays": "활동일"
+ },
  "country": {
   "metaTitle": "Ring of Fire: 국가별 지진 지도",
   "metaDescription": "USGS 목록에 포함된 국가별 독립 지진 지도를 살펴봅니다.",

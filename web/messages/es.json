@@ -152,6 +152,22 @@
   "filtersTitle": "Selección de gráficos",
   "filtersNote": "Los gráficos, la tabla, las vistas previas y las descargas utilizan los mismos filtros activos."
  },
+ "calendar": {
+  "title": "Terremotos por día",
+  "note": "Mapa de calor del calendario para la selección activa. Elige un día para filtrar todos los gráficos, tablas y exportaciones.",
+  "year": "Año del calendario",
+  "legend": "Actividad sísmica diaria",
+  "less": "Menos",
+  "more": "Más",
+  "loading": "Cargando la actividad del calendario…",
+  "error": "No se pudo cargar el calendario: {message}",
+  "dayLabel": "{date}: {count} terremotos; magnitud máxima {magnitude}; profundidad mediana {depth} km",
+  "noEvents": "{date}: no hay terremotos coincidentes",
+  "table": "Mostrar resumen mensual",
+  "month": "Mes",
+  "events": "Terremotos",
+  "activeDays": "Días activos"
+ },
  "country": {
   "metaTitle": "Ring of Fire: mapas sísmicos por país",
   "metaDescription": "Explora mapas sísmicos independientes de los países representados en el catálogo del USGS.",
