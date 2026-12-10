@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import { DEFAULT_EXPLORER_VIEW, EXPLORER_VIEWS, isExplorerView } from "./explorerView.ts";
 
-test("the recruiter-facing explorer defaults to the feed", () => {
+test("the explorer defaults to the feed", () => {
   assert.equal(DEFAULT_EXPLORER_VIEW, "feed");
   assert.deepEqual(EXPLORER_VIEWS, ["map", "feed"]);
 });

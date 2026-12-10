@@ -6,7 +6,7 @@ export const REGION_COUNTS_SQL =
   "SELECT region, count(*) AS n FROM quakes GROUP BY 1 HAVING count(*) >= 20 ORDER BY 2 DESC";
 
 // USGS place names identify U.S. earthquakes by state rather than by country.
-// This virtual region gives the explorer one recruiter-friendly U.S. selection.
+// This virtual region gives the explorer one United States selection.
 // The pipeline (ringfire/db.py, US_STATES) spells out postal codes such as
 // "CA" first, so these full names cover every U.S. quake. Keep both lists in step.
 export const UNITED_STATES_REGION = "United States";

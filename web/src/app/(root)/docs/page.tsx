@@ -3,52 +3,61 @@ import Link from "next/link";
 
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { COUNTRIES } from "@/lib/countries";
 import { pageMetadata } from "@/lib/site";
 
 import styles from "./page.module.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Ring of Fire case study — data, product and AI engineering",
+  title: "How Ring of Fire works — data, maps and AI",
   description:
-    "A recruiter-focused case study of Ring of Fire: a multilingual, browser-native earthquake explorer built from real USGS data.",
+    "How Ring of Fire turns about 190,000 real USGS earthquake records into a multilingual explorer that runs entirely in your browser.",
   path: "docs/",
   locale: "en",
   localized: false,
 });
 
 const architecture = [
-  ["01", "Acquire", "Python fetches annual USGS earthquake records and source geography."],
-  ["02", "Prepare", "DuckDB cleans and exports a compact, browser-ready Parquet snapshot."],
-  ["03", "Query", "DuckDB-WASM runs analytical SQL locally without an application server."],
-  ["04", "Explain", "MapLibre and Recharts turn filters into maps, charts, and tables."],
-  ["05", "Ask", "A constrained agent calls four checked data tools, never arbitrary SQL."],
+  ["01", "Collect", "Python downloads each year of USGS earthquake records and the map layers."],
+  ["02", "Prepare", "DuckDB cleans the records and saves a compact Parquet file for the browser."],
+  ["03", "Query", "DuckDB-WASM runs the same SQL inside your browser, with no server."],
+  ["04", "Show", "MapLibre and Recharts turn each filter into maps, charts and tables."],
+  ["05", "Ask", "An optional AI assistant calls four checked data tools, never raw SQL."],
 ] as const;
 
 const decisions = [
   {
-    title: "Browser-native analytics",
-    choice: "Ship Parquet and query it with DuckDB-WASM.",
-    why: "The public demo stays a static export while preserving real filters and analytical queries.",
-    tradeoff: "The first visit downloads a 4.7 MB data snapshot and a WebAssembly runtime.",
+    title: "Analytics in the browser",
+    choice: "Ship the data as one Parquet file and query it with DuckDB-WASM.",
+    why: "The site stays a set of static files, yet every filter is a real query.",
+    tradeoff: "The first visit downloads a 4.9 MB data file and a WebAssembly runtime.",
   },
   {
-    title: "Bounded AI",
-    choice: "Expose four typed tools instead of giving the model SQL access.",
-    why: "Every argument is validated, every number comes from a tool, and the UI reveals the applied filter.",
-    tradeoff: "The agent is intentionally narrower than a general-purpose earthquake chatbot.",
+    title: "An AI with limits",
+    choice: "Give the model four typed tools instead of access to SQL.",
+    why: "Every argument is checked, every number comes from a tool, and the page shows the filter it applied.",
+    tradeoff: "The assistant answers fewer kinds of question than a general chatbot.",
   },
   {
     title: "Real data throughout",
-    choice: "Use USGS records and NOAA impact data, including in demos and tests.",
-    why: "Reviewers can distinguish product behavior from a polished mock-up backed by invented data.",
-    tradeoff: "Source gaps and uneven historical coverage must be explained rather than hidden.",
+    choice: "Use USGS records and NOAA impact data everywhere, including the tests.",
+    why: "What you see is what the agencies recorded, not sample data.",
+    tradeoff: "Gaps and uneven coverage in the sources show, so they are explained below.",
   },
   {
-    title: "Static multilingual delivery",
-    choice: "Pre-render six locale routes with Next.js.",
-    why: "The same explorer is shareable in English, Spanish, Filipino, Korean, Arabic, and Hindi.",
-    tradeoff: "Product copy and data labels need separate translation and layout review.",
+    title: "Six languages, pre-rendered",
+    choice: "Build every page once per language with Next.js.",
+    why: "A shared link opens in the sender's language: English, Spanish, Filipino, Korean, Arabic or Hindi.",
+    tradeoff: "Interface text is translated, but USGS town names stay in English.",
   },
+] as const;
+
+const limits = [
+  "Only earthquakes of magnitude 4.5 and above: smaller ones are recorded unevenly around the world.",
+  "Dates and times are in UTC, as the agencies record them.",
+  "Regions come from USGS place names, so a few named quakes with no country in their name stand alone.",
+  "Deaths, damage and tsunamis are shown for the 10 strongest earthquakes since 2000 only (NOAA).",
+  "The AI assistant uses your own key, or a model on your computer; questions go straight from your browser to that provider.",
 ] as const;
 
 const siteLabels = {
@@ -58,7 +67,7 @@ const siteLabels = {
   reports: "Live demo",
   charts: "Charts & exports",
   countries: "Countries",
-  caseStudy: "Recruiter case study",
+  howItWorks: "How it works",
 };
 
 const shareLabels = {
@@ -75,86 +84,86 @@ const themeLabels = {
   dark: "Use dark theme",
 };
 
-export default function DocsPage() {
+export default function HowItWorksPage() {
   return (
     <>
-      <SiteHeader locale="en" active="caseStudy" labels={siteLabels} theme={themeLabels} share={shareLabels} />
+      <SiteHeader locale="en" active="howItWorks" labels={siteLabels} theme={themeLabels} share={shareLabels} />
       <main id="main" className={styles.page}>
       <header className={styles.hero}>
         <div className={styles.heroMain}>
-          <p className={styles.eyebrow}>Product engineering case study</p>
+          <p className={styles.eyebrow}>How it works</p>
           <h1>A global earthquake catalogue you can explore—and question.</h1>
           <p className={styles.lede}>
             Ring of Fire turns roughly 190,000 real earthquake records into a fast,
-            multilingual visual explorer. Its AI layer is deliberately constrained:
-            models can call checked data tools, but cannot write or run arbitrary SQL.
+            multilingual explorer. Its AI assistant is deliberately limited: it can call
+            checked data tools, but it cannot write or run its own SQL.
           </p>
           <div className={styles.actions}>
             <Link href="/en/" className={styles.primaryAction}>
-              Try the product <span aria-hidden="true">→</span>
+              Open the explorer <span aria-hidden="true">→</span>
             </Link>
             <a href="#architecture" className={styles.textAction}>
-              Review the architecture
+              See how the data flows
             </a>
           </div>
         </div>
 
-        <aside className={styles.brief} aria-label="Project at a glance">
+        <aside className={styles.brief} aria-label="At a glance">
           <p className={styles.briefLabel}>At a glance</p>
           <dl>
             <div>
-              <dt>Product</dt>
-              <dd>Interactive data explorer</dd>
+              <dt>What it is</dt>
+              <dd>An interactive earthquake explorer</dd>
             </div>
             <div>
-              <dt>Domain</dt>
-              <dd>Earthquake activity and impact</dd>
+              <dt>Data</dt>
+              <dd>USGS catalogue, NOAA impact records</dd>
             </div>
             <div>
-              <dt>Delivery</dt>
-              <dd>Static site, browser analytics</dd>
+              <dt>Runs on</dt>
+              <dd>Static files; queries run in your browser</dd>
             </div>
             <div>
-              <dt>Stack</dt>
+              <dt>Built with</dt>
               <dd>Python, DuckDB, Next.js, TypeScript</dd>
             </div>
           </dl>
         </aside>
       </header>
 
-      <section className={styles.metrics} aria-label="Project evidence">
+      <section className={styles.metrics} aria-label="In numbers">
         <article>
           <strong>~190k</strong>
           <span>earthquake records</span>
         </article>
         <article>
-          <strong>4.7 MB</strong>
-          <span>compressed Parquet snapshot</span>
+          <strong>4.9 MB</strong>
+          <span>compressed data file</span>
         </article>
         <article>
           <strong>6</strong>
-          <span>pre-rendered languages</span>
+          <span>languages</span>
         </article>
         <article>
-          <strong>11/11</strong>
-          <span>current unit tests passing</span>
+          <strong>{COUNTRIES.length}</strong>
+          <span>country pages</span>
         </article>
       </section>
 
       <section className={styles.problem}>
         <div>
-          <p className={styles.eyebrow}>The product problem</p>
-          <h2>Large public datasets are available, but not necessarily approachable.</h2>
+          <p className={styles.eyebrow}>Why it exists</p>
+          <h2>Large public datasets are available, but not always approachable.</h2>
         </div>
         <div className={styles.problemBody}>
           <p>
-            Earthquake catalogues contain rich spatial and historical patterns, yet a raw
-            download does not help a non-specialist answer questions such as “Which regions
-            were most active?” or “How did the strongest events affect people?”
+            Earthquake catalogues hold rich patterns across places and years, yet a raw
+            download does not help most people answer questions such as “Which regions were
+            most active?” or “How did the strongest events affect people?”
           </p>
           <p>
-            The product needed to make those questions explorable without hiding provenance,
-            inventing sample data, or placing an expensive API between the visitor and the
+            Ring of Fire makes those questions explorable without hiding where the data comes
+            from, inventing sample data, or putting a paid service between you and the
             catalogue.
           </p>
         </div>
@@ -162,11 +171,11 @@ export default function DocsPage() {
 
       <section id="architecture" className={styles.architectureSection}>
         <div className={styles.sectionIntro}>
-          <p className={styles.eyebrow}>System design</p>
-          <h2>From public source to an answer in five bounded steps.</h2>
+          <p className={styles.eyebrow}>How the data flows</p>
+          <h2>From public source to an answer in five steps.</h2>
           <p>
-            The pipeline separates offline preparation, local analytics, presentation, and
-            model orchestration. Each boundary has a small, testable contract.
+            The data is prepared once, ahead of time. Everything after that happens in your
+            browser, and each step hands the next a small, tested piece.
           </p>
         </div>
         <ol className={styles.architecture}>
@@ -184,8 +193,8 @@ export default function DocsPage() {
 
       <section className={styles.decisionsSection}>
         <div className={styles.sectionIntro}>
-          <p className={styles.eyebrow}>Engineering decisions</p>
-          <h2>The tradeoffs are part of the product.</h2>
+          <p className={styles.eyebrow}>Design choices</p>
+          <h2>Why it is built this way, and what each choice costs.</h2>
         </div>
         <div className={styles.decisions}>
           {decisions.map((decision) => (
@@ -212,12 +221,12 @@ export default function DocsPage() {
 
       <section className={styles.aiSection}>
         <div className={styles.aiCopy}>
-          <p className={styles.eyebrow}>AI with guardrails</p>
-          <h2>The model interprets. The application decides what is valid.</h2>
+          <p className={styles.eyebrow}>The AI assistant</p>
+          <h2>The model interprets. The page decides what is valid.</h2>
           <p>
-            The agent can count earthquakes, retrieve the strongest events, inspect a small
-            NOAA impact dataset, and update the visible map. Tool arguments pass through the
-            same filter checker as the manual interface, and the loop stops after six rounds.
+            The assistant can count earthquakes, find the strongest ones, read a small NOAA
+            impact dataset, and change what the map shows. Its tool arguments pass through
+            the same checker as the filters you set by hand, and it stops after six rounds.
           </p>
         </div>
         <ul className={styles.toolList} aria-label="Available AI tools">
@@ -229,32 +238,29 @@ export default function DocsPage() {
 
       <section className={styles.skillsSection}>
         <div>
-          <p className={styles.eyebrow}>What this demonstrates</p>
-          <h2>Product judgment across data, interface, and AI systems.</h2>
+          <p className={styles.eyebrow}>Limits</p>
+          <h2>What the data can and cannot tell you.</h2>
         </div>
         <ul>
-          <li>Turning an open-ended idea into a bounded, inspectable product</li>
-          <li>Python data ingestion and columnar export for browser consumption</li>
-          <li>TypeScript analytics, maps, charts, filters, and responsive UI</li>
-          <li>Tool-calling AI with validation, failure handling, and visible evidence</li>
-          <li>Internationalization across Latin, Korean, Arabic, and Devanagari scripts</li>
-          <li>Static deployment design with no application-server operating cost</li>
+          {limits.map((limit) => (
+            <li key={limit}>{limit}</li>
+          ))}
         </ul>
       </section>
 
       <section className={styles.nextSection}>
         <div>
-          <p className={styles.eyebrow}>Next iteration</p>
-          <h2>Where I would take it next.</h2>
+          <p className={styles.eyebrow}>Sources</p>
+          <h2>Public data, credited.</h2>
         </div>
         <div>
           <p>
-            Add a hand-authored evaluation set for multilingual questions, publish per-field
-            agent accuracy, automate daily catalogue refreshes, and add browser-level
-            accessibility and performance regression tests.
+            Earthquakes: U.S. Geological Survey (public domain). Impact: NOAA NCEI Significant
+            Earthquake Database (public domain). Map: Natural Earth (public domain). Plate
+            boundaries: Peter Bird (2003), Hugo Ahlenius / Nordpil (ODC-BY 1.0).
           </p>
           <Link href="/en/" className={styles.inlineLink}>
-            Explore the current product <span aria-hidden="true">→</span>
+            Open the explorer <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>
@@ -263,7 +269,7 @@ export default function DocsPage() {
       <SiteFooter
         locale="en"
         labels={siteLabels}
-        credit="Recruiter case study · data, product and AI engineering"
+        credit="How it works · data, maps and AI"
       />
     </>
   );

@@ -5,7 +5,7 @@ import { ShareButton, type ShareLabels } from "./ShareButton";
 import styles from "./SiteHeader.module.css";
 import { ThemeControl } from "./ThemeControl";
 
-export type SiteSection = "home" | "reports" | "charts" | "countries" | "caseStudy";
+export type SiteSection = "home" | "reports" | "charts" | "countries" | "howItWorks";
 export type SiteLabels = {
   navigation: string;
   /** "Skip to main content": the header's first link, for keyboard users. */
@@ -14,7 +14,7 @@ export type SiteLabels = {
   reports: string;
   charts: string;
   countries: string;
-  caseStudy: string;
+  howItWorks: string;
 };
 
 export function SiteHeader(props: {
@@ -31,7 +31,7 @@ export function SiteHeader(props: {
     { section: "reports", href: `/${locale}/`, label: labels.reports },
     { section: "charts", href: `/${locale}/charts/`, label: labels.charts },
     { section: "countries", href: `/${locale}/countries/`, label: labels.countries },
-    { section: "caseStudy", href: "/docs/", label: labels.caseStudy },
+    { section: "howItWorks", href: "/docs/", label: labels.howItWorks },
   ];
   return (
     <header className={styles.header}>

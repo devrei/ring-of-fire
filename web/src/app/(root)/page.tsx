@@ -14,7 +14,7 @@ const siteLabels = {
   reports: "Live demo",
   charts: "Charts & exports",
   countries: "Countries",
-  caseStudy: "Recruiter case study",
+  howItWorks: "How it works",
 };
 
 const shareLabels = {

@@ -21,7 +21,7 @@ export default async function ChartsPage({ params }: PageProps<"/[locale]/charts
   const review = t("footer.review");
   const labels = {
     navigation: t("nav.label"), skip: t("nav.skip"), home: t("nav.home"), reports: t("nav.reports"),
-    charts: t("nav.charts"), countries: t("nav.countries"), caseStudy: t("nav.caseStudy"),
+    charts: t("nav.charts"), countries: t("nav.countries"), howItWorks: t("nav.howItWorks"),
   };
   return (
     <>

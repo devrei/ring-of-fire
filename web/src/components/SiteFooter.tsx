@@ -22,7 +22,7 @@ export function SiteFooter(props: {
           <Link href={`/${locale}/`}>{labels.reports}</Link>
           <Link href={`/${locale}/charts/`}>{labels.charts}</Link>
           <Link href={`/${locale}/countries/`}>{labels.countries}</Link>
-          <Link href="/docs/">{labels.caseStudy}</Link>
+          <Link href="/docs/">{labels.howItWorks}</Link>
         </nav>
         {props.review && <p className={styles.review}>{props.review}</p>}
       </div>

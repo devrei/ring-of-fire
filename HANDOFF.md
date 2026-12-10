@@ -455,3 +455,15 @@ filled accent pill with an external-direction arrow, stronger weight, hover
 feedback, visible keyboard focus, and an outlined current-page state. Other
 section links and all footer navigation remain visually quiet, preserving one
 clear call to action from the landing and recruiter pages.
+
+## Accessibility polish and "How it works" — 2026-12-10
+
+- Done from the review above: skip link on every page, a page-wide focus ring,
+  44px footer/brand/text-link targets, per-language `lang`/`dir` on the landing
+  language links, and `aria-label` removed from elements that cannot carry it.
+  Open Graph, canonical/hreflang, sitemap and robots were added earlier today.
+- The "Recruiter case study" page is now a general "How it works" page at the
+  same address (`/docs/`), labelled in all six languages. It explains the data
+  flow, design choices, the AI assistant, the data's limits and the sources.
+- Still to check in a real browser: keyboard tab order with the skip link, and
+  screen-reader output on the landing and How it works pages.
