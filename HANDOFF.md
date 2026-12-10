@@ -415,3 +415,35 @@ and Charts & exports routes.
 Validation: all six translation files parsed, lint and 36/36 tests passed, and
 `git diff --check` passed. Native-dialog interaction, mobile sizing, and focus
 return still require manual browser QA.
+
+## Photorealistic landing hero — 2026-12-10
+
+Replaced the CSS globe mockup on `/` with a photorealistic, representative
+Pacific coastline generated for the project.
+
+- The selected image shows calm ocean, layered coastal ridges, exposed rock,
+  vegetation, and a small road/settlement for scale. It contains no damage,
+  flames, eruption, tsunami, labels, fake fault lines, logos, or text.
+- The source 1536×1024 PNG was converted to a 419 KB WebP and saved at
+  `web/public/images/ring-of-fire-coast-hero.webp`.
+- The image uses a responsive Next Image with static-export-safe unoptimized
+  delivery, explicit sizing, eager preload/high fetch priority, an accurate alt
+  description, and a visible “AI-generated image” disclosure.
+- Desktop uses a tall editorial crop beside the hero copy; narrow screens use
+  the original 3:2 composition. The overlay keeps the caption legible in both
+  colour themes.
+
+Generation tool: Codex built-in image generation (the tool did not expose a
+model identifier). Final prompt:
+
+> Use case: photorealistic-natural. Asset type: landing-page hero photograph
+> for an earthquake data explorer. A wide, highly realistic documentary aerial
+> photograph of a rugged Pacific coastline shaped by tectonic terrain: deep
+> blue water, steep rust-brown and muted green coastal ridges, exposed rock
+> strata, a narrow winding road, small distant settlement, and light coastal
+> haze. Photorealistic editorial landscape photography; 3:2 landscape; high
+> oblique aerial view; strong diagonal coastline; terrain weighted toward the
+> right and center. Natural late-afternoon sunlight, warm highlights, long soft
+> shadows, calm observational mood. No text, labels, logos, watermark, damage,
+> collapsed buildings, lava, flames, eruption, tsunami, smoke, emergency
+> vehicles, fake scientific overlays, oversaturated HDR, or fantasy terrain.

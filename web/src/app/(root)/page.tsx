@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { SiteFooter } from "@/components/SiteFooter";
@@ -12,17 +13,6 @@ const languages = [
   ["ko", "한국어"],
   ["ar", "العربية"],
   ["hi", "हिन्दी"],
-] as const;
-
-const quakePoints = [
-  ["18%", "38%", "small"],
-  ["24%", "64%", "medium"],
-  ["36%", "24%", "small"],
-  ["45%", "74%", "large"],
-  ["58%", "34%", "medium"],
-  ["68%", "67%", "small"],
-  ["77%", "28%", "large"],
-  ["83%", "55%", "medium"],
 ] as const;
 
 const siteLabels = {
@@ -79,30 +69,21 @@ export default function LandingPage() {
           </dl>
         </div>
 
-        <div className={styles.preview} aria-label="Preview of the earthquake explorer">
-          <div className={styles.previewTopline}>
-            <span>Pacific basin</span>
-            <span>Magnitude 5+</span>
-          </div>
-          <div className={styles.globe} aria-hidden="true">
-            <span className={styles.landOne} />
-            <span className={styles.landTwo} />
-            <span className={styles.plateOne} />
-            <span className={styles.plateTwo} />
-            {quakePoints.map(([left, top, size], index) => (
-              <span
-                key={`${left}-${top}`}
-                className={`${styles.quake} ${styles[size]}`}
-                style={{ left, top, animationDelay: `${index * 180}ms` }}
-              />
-            ))}
-          </div>
-          <div className={styles.previewLegend}>
-            <span><i className={styles.shallow} /> Shallow</span>
-            <span><i className={styles.intermediate} /> Intermediate</span>
-            <span><i className={styles.deep} /> Deep</span>
-          </div>
-        </div>
+        <figure className={styles.heroImage}>
+          <Image
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/ring-of-fire-coast-hero.webp`}
+            alt="Aerial view of rugged mountains meeting a Pacific coastline"
+            fill
+            sizes="(max-width: 860px) calc(100vw - 2.5rem), 38rem"
+            preload
+            fetchPriority="high"
+            unoptimized
+          />
+          <figcaption>
+            <span>Representative Pacific coastline</span>
+            <span>AI-generated image</span>
+          </figcaption>
+        </figure>
       </section>
 
       <section id="inside" className={styles.featureSection}>
