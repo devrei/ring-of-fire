@@ -8,13 +8,11 @@ far finer than a world map can show, which roughly halves the file sizes.
 """
 
 import json
-import pathlib
-import urllib.request
 
-from . import sources
-from .fetch import HEADERS
+from . import ROOT, sources
+from .fetch import get
 
-OUT = pathlib.Path("web/public/geo")
+OUT = ROOT / "web" / "public" / "geo"
 NE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
 LAYERS = {
     "land.json": (NE + "ne_50m_land.geojson", []),
@@ -51,9 +49,7 @@ def shrink(collection: dict, keep: list[str]) -> dict:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for name, (url, keep) in LAYERS.items():
-        req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=120) as resp:
-            data = json.load(resp)
+        data = json.loads(get(url))
         path = OUT / name
         path.write_text(json.dumps(shrink(data, keep), separators=(",", ":")))
         print(f"{path}: {path.stat().st_size / 1e6:.2f} MB")

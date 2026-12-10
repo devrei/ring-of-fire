@@ -16,14 +16,14 @@ import urllib.parse
 import urllib.request
 
 from . import sources
-
-RAW = pathlib.Path("data/raw")
+from . import RAW
 # A plain client name: no personal details in requests to outside services.
 HEADERS = {"User-Agent": "ringfire/0.1 (open-source earthquake charts)"}
 MIN_MAGNITUDE = 4.5  # smaller quakes are only recorded well in some countries
 
 
-def _get(url: str) -> bytes:
+def get(url: str) -> bytes:
+    """Download one URL with the project's plain client name."""
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=120) as resp:
         return resp.read()
@@ -46,10 +46,10 @@ def fetch_year(year: int, *, force: bool = False) -> pathlib.Path:
         return path
     params = year_params(year)
     # Check the size first: one request may not return more than USGS_LIMIT rows.
-    count = int(_get(sources.USGS_COUNT + "?" + urllib.parse.urlencode(params)))
+    count = int(get(sources.USGS_COUNT + "?" + urllib.parse.urlencode(params)))
     if count >= sources.USGS_LIMIT:
         raise RuntimeError(f"{year} has {count} quakes; split the year into halves")
-    body = _get(sources.USGS_QUERY + "?" + urllib.parse.urlencode({**params, "format": "csv"}))
+    body = get(sources.USGS_QUERY + "?" + urllib.parse.urlencode({**params, "format": "csv"}))
     path.write_bytes(body)
     print(f"{year}: {count} quakes")
     time.sleep(1)  # be polite to a free public service
@@ -63,7 +63,7 @@ def fetch_plates() -> None:
     ]:
         path = RAW / name
         if not path.exists():
-            path.write_bytes(_get(url))
+            path.write_bytes(get(url))
             print(f"saved {path}")
 
 

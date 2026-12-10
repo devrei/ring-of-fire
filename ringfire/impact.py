@@ -13,18 +13,17 @@ main shock.
 
 import json
 import math
-import pathlib
 import urllib.parse
-import urllib.request
 from datetime import date, timedelta
 
 import duckdb
 
+from . import ROOT
 from .db import DB
-from .fetch import HEADERS
+from .fetch import get
 
 NOAA = "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/earthquakes"
-OUT = pathlib.Path("web/public/data/impact.json")
+OUT = ROOT / "web" / "public" / "data" / "impact.json"
 MAX_KM = 300
 MAX_MAG_DIFF = 0.5  # agencies measure magnitude differently, but not by more
 
@@ -84,8 +83,7 @@ def main() -> None:
         ]
     floor = min(q["mag"] for q in top)
     url = NOAA + "?" + urllib.parse.urlencode({"minYear": 2000, "minEqMagnitude": floor - 0.3})
-    with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=120) as resp:
-        records = json.load(resp)["items"]
+    records = json.loads(get(url))["items"]
 
     rows = []
     for q in top:

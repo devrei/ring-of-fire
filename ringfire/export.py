@@ -7,13 +7,12 @@ that DuckDB in the browser (DuckDB-WASM) queries directly, so the public demo
 runs real SQL on the real catalogue with no server.
 """
 
-import pathlib
-
 import duckdb
 
+from . import ROOT
 from .db import DB
 
-OUT = pathlib.Path("web/public/data/quakes.parquet")
+OUT = ROOT / "web" / "public" / "data" / "quakes.parquet"
 
 
 def main() -> None:
