@@ -1,0 +1,31 @@
+/* The plot area: a fixed height so the page does not jump while data loads. */
+.plot {
+  height: 20rem;
+}
+
+/* Loading and error messages, centred where the chart will appear. */
+.message {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* "Show as table": closed by default, scrolls inside the card when open. */
+.details {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.summary {
+  padding-block: var(--space-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.tableBox {
+  max-height: 16rem;
+  overflow: auto;
+  color: var(--text-primary);
+}
