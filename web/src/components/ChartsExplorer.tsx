@@ -45,11 +45,11 @@ export function ChartsExplorer() {
         <h2 id="chart-selection" className={styles.selectionTitle} aria-live="polite">
           {filter.region ? regionName(filter.region, locale) : tm("world")}
         </h2>
+        <CalendarHeatmap filter={filter} onSelectDay={selectDay} />
         <div className={styles.grid}>
           <QuakesPerYear filter={filter} />
           <TopRegions filter={filter} onSelect={setRegion} />
         </div>
-        <CalendarHeatmap filter={filter} onSelectDay={selectDay} />
       </section>
 
       <DataWorkbench filter={filter} />
