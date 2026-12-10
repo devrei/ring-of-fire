@@ -2,8 +2,3 @@
 export function sqlText(value: string): string {
   return `'${value.replaceAll("'", "''")}'`;
 }
-
-/** A WHERE clause for the selected region, or none for the whole world. */
-export function regionWhere(region: string | null, prefix = "WHERE"): string {
-  return region ? `${prefix} region = ${sqlText(region)}` : "";
-}

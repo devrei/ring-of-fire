@@ -23,19 +23,6 @@ function validDay(s: string): boolean {
   return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(s);
 }
 
-/** Pull the first JSON object out of a reply (models sometimes add words around it). */
-export function parseReply(reply: string): AiFilter | null {
-  const start = reply.indexOf("{");
-  const end = reply.lastIndexOf("}");
-  if (start < 0 || end <= start) return null;
-  try {
-    const value = JSON.parse(reply.slice(start, end + 1));
-    return value && typeof value === "object" && !Array.isArray(value) ? value : null;
-  } catch {
-    return null;
-  }
-}
-
 /** Check the model's form against the real data: known region, sane magnitude, real dates in order. */
 export function checkFilter(raw: AiFilter, regions: string[], today: string): CheckResult {
   const problems: string[] = [];
