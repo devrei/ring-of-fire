@@ -1,0 +1,111 @@
+/* Question input and Ask button on one line; the button wraps under on narrow screens. */
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.question {
+  flex: 999 1 20rem;
+}
+
+.ask {
+  flex: 1 0 auto;
+}
+
+/* "Try:" followed by example questions. */
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.example {
+  min-height: var(--chip-height);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  text-align: start;
+}
+
+.example:hover {
+  background: var(--hover);
+}
+
+.muted {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* The model's answer and, below it, the tool calls it made. */
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.answer {
+  font-size: var(--text-base);
+  line-height: 1.625;
+}
+
+.error {
+  font-size: var(--text-sm);
+}
+
+.summary {
+  padding-block: var(--space-1);
+  cursor: pointer;
+}
+
+/* Tool calls read as code, left to right in every language. */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-inline-start: var(--space-5);
+  list-style: decimal;
+}
+
+.step {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
+/* "AI settings": provider, key and model. */
+.settings {
+  font-size: var(--text-sm);
+}
+
+.settingsTitle {
+  padding-block: var(--space-1);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.settingsGrid {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .settingsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.help {
+  margin-top: var(--space-2);
+  color: var(--text-secondary);
+}

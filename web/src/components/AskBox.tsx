@@ -11,6 +11,10 @@ import { askAgent, type Step } from "@/lib/ask/agent";
 import { PROVIDERS, type ProviderId, type Settings } from "@/lib/ask/providers";
 import { query } from "@/lib/quakes";
 
+import styles from "./AskBox.module.css";
+import ui from "./ui/controls.module.css";
+import { Panel } from "./ui/Panel";
+
 const STORE = "ringfire.ai";
 // The model is told which language to answer in, by English name.
 const LANGUAGE_NAMES: Record<string, string> = {
@@ -95,19 +99,15 @@ export function AskBox({ regions, onShow }: { regions: string[]; onShow: (f: Fil
   }
 
   return (
-    <section className="rounded-2xl border border-[var(--line)] bg-[var(--surface-1)] p-5 flex flex-col gap-3">
-      <div>
-        <h2 className="text-lg font-semibold">{t("title")}</h2>
-        <p className="text-sm text-[var(--text-secondary)]">{t("note")}</p>
-      </div>
+    <Panel level={2} title={t("title")} note={t("note")}>
       <form
-        className="flex flex-wrap gap-2"
+        className={styles.form}
         onSubmit={(e) => {
           e.preventDefault();
           void ask(question);
         }}
       >
-        <label htmlFor="question" className="sr-only">
+        <label htmlFor="question" className="visually-hidden">
           {t("title")}
         </label>
         <input
@@ -115,18 +115,18 @@ export function AskBox({ regions, onShow }: { regions: string[]; onShow: (f: Fil
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder={t("placeholder")}
-          className="h-11 min-w-0 flex-[999_1_320px] rounded-lg border border-[var(--line)] bg-[var(--surface-0)] px-3 text-sm"
+          className={`${ui.input} ${styles.question}`}
         />
         <button
           type="submit"
           disabled={!ready || busy || !question.trim()}
-          className="h-11 flex-[1_0_auto] rounded-lg bg-[var(--series-1)] px-5 text-sm font-semibold text-white disabled:opacity-50"
+          className={`${ui.primary} ${styles.ask}`}
         >
           {busy ? t("working") : t("button")}
         </button>
       </form>
-      <div className="flex flex-wrap items-center gap-2 text-sm">
-        <span className="text-[var(--text-secondary)]">{t("try")}</span>
+      <div className={styles.examples}>
+        <span className={styles.muted}>{t("try")}</span>
         {(["ex1", "ex2", "ex3"] as const).map((k) => (
           <button
             key={k}
@@ -135,23 +135,23 @@ export function AskBox({ regions, onShow }: { regions: string[]; onShow: (f: Fil
               setQuestion(t(k));
               void ask(t(k));
             }}
-            className="min-h-9 rounded-full border border-[var(--line)] px-3 py-1 text-start hover:bg-[var(--hover)]"
+            className={styles.example}
           >
             {t(k)}
           </button>
         ))}
       </div>
-      {!ready && <p className="text-sm text-[var(--text-secondary)]">{t("needKey")}</p>}
+      {!ready && <p className={styles.muted}>{t("needKey")}</p>}
 
-      <div aria-live="polite" className="flex flex-col gap-2">
-        {answer && <p className="text-base leading-relaxed">{answer}</p>}
-        {error && <p className="text-sm">{t("failed", { reason: error })}</p>}
+      <div aria-live="polite" className={styles.result}>
+        {answer && <p className={styles.answer}>{answer}</p>}
+        {error && <p className={styles.error}>{t("failed", { reason: error })}</p>}
         {steps.length > 0 && (
-          <details className="text-sm text-[var(--text-secondary)]">
-            <summary className="cursor-pointer py-1">{t("steps", { n: steps.length })}</summary>
-            <ol className="flex flex-col gap-1 ps-5 list-decimal" dir="ltr">
+          <details className={styles.muted}>
+            <summary className={styles.summary}>{t("steps", { n: steps.length })}</summary>
+            <ol className={styles.steps} dir="ltr">
               {steps.map((s, i) => (
-                <li key={i} className="font-mono text-xs break-all">
+                <li key={i} className={styles.step}>
                   {s.tool}({JSON.stringify(s.args)}) → {s.ok ? summarise(s, (n) => t("rows", { n })) : `✗ ${s.result}`}
                 </li>
               ))}
@@ -160,18 +160,18 @@ export function AskBox({ regions, onShow }: { regions: string[]; onShow: (f: Fil
         )}
       </div>
 
-      <details className="text-sm">
-        <summary className="cursor-pointer py-1 font-medium">{t("settings")}</summary>
-        <div className="mt-2 grid gap-3 sm:grid-cols-3">
-          <label className="flex flex-col gap-1">
-            <span className="font-medium">{t("provider")}</span>
+      <details className={styles.settings}>
+        <summary className={styles.settingsTitle}>{t("settings")}</summary>
+        <div className={styles.settingsGrid}>
+          <label className={`${ui.field} ${ui.stacked}`}>
+            <span className={ui.label}>{t("provider")}</span>
             <select
               value={settings.provider}
               onChange={(e) => {
                 const id = e.target.value as ProviderId;
                 update({ provider: id, model: PROVIDERS[id].model, key: "" });
               }}
-              className="h-11 rounded-lg border border-[var(--line)] bg-[var(--surface-1)] px-3"
+              className={ui.control}
             >
               {(Object.keys(PROVIDERS) as ProviderId[]).map((id) => (
                 <option key={id} value={id}>
@@ -181,33 +181,33 @@ export function AskBox({ regions, onShow }: { regions: string[]; onShow: (f: Fil
             </select>
           </label>
           {provider.needsKey && (
-            <label className="flex flex-col gap-1">
-              <span className="font-medium">{t("key")}</span>
+            <label className={`${ui.field} ${ui.stacked}`}>
+              <span className={ui.label}>{t("key")}</span>
               <input
                 type="password"
                 autoComplete="off"
                 value={settings.key}
                 onChange={(e) => update({ key: e.target.value })}
-                className="h-11 rounded-lg border border-[var(--line)] bg-[var(--surface-0)] px-3"
+                className={ui.input}
               />
             </label>
           )}
-          <label className="flex flex-col gap-1">
-            <span className="font-medium">{t("model")}</span>
+          <label className={`${ui.field} ${ui.stacked}`}>
+            <span className={ui.label}>{t("model")}</span>
             <input
               value={settings.model}
               onChange={(e) => update({ model: e.target.value })}
               placeholder={t("modelHint")}
-              className="h-11 rounded-lg border border-[var(--line)] bg-[var(--surface-0)] px-3"
+              className={ui.input}
             />
           </label>
         </div>
-        <label className="mt-3 flex items-center gap-2">
-          <input type="checkbox" checked={settings.remember} onChange={(e) => update({ remember: e.target.checked })} className="size-5" />
+        <label className={styles.remember}>
+          <input type="checkbox" checked={settings.remember} onChange={(e) => update({ remember: e.target.checked })} className={ui.checkbox} />
           {t("remember")}
         </label>
-        <p className="mt-2 text-[var(--text-secondary)]">{settings.provider === "ollama" ? t("ollamaHelp") : t("privacy")}</p>
+        <p className={styles.help}>{settings.provider === "ollama" ? t("ollamaHelp") : t("privacy")}</p>
       </details>
-    </section>
+    </Panel>
   );
 }
