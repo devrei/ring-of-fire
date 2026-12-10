@@ -5,6 +5,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { CATALOGUE_MIN_MAG, type Filter, isWorld, WORLD } from "@/lib/filter";
 import { formatDate, formatNumber, regionName } from "@/lib/names";
 
+import styles from "./FilterChips.module.css";
+
 /** What the page is showing, as chips: each one can be removed on its own. */
 export function FilterChips({ filter, onChange }: { filter: Filter; onChange: (f: Filter) => void }) {
   const t = useTranslations("filters");
@@ -17,15 +19,15 @@ export function FilterChips({ filter, onChange }: { filter: Filter; onChange: (f
   if (filter.from) chips.push({ label: t("from", { date: formatDate(filter.from, locale) }), next: { ...filter, from: null } });
   if (filter.to) chips.push({ label: t("to", { date: formatDate(filter.to, locale) }), next: { ...filter, to: null } });
   return (
-    <div className="flex flex-wrap items-center gap-2 text-sm">
-      <span className="text-[var(--text-secondary)]">{t("showing")}</span>
+    <div className={styles.row}>
+      <span className={styles.lead}>{t("showing")}</span>
       {chips.map((c) => (
         <button
           key={c.label}
           type="button"
           onClick={() => onChange(c.next)}
           aria-label={t("remove", { what: c.label })}
-          className="inline-flex h-9 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface-1)] px-3 font-medium hover:bg-[var(--hover)]"
+          className={styles.chip}
         >
           {c.label}
           <svg aria-hidden width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -33,7 +35,7 @@ export function FilterChips({ filter, onChange }: { filter: Filter; onChange: (f
           </svg>
         </button>
       ))}
-      <button type="button" onClick={() => onChange(WORLD)} className="h-9 px-2 font-medium underline underline-offset-4">
+      <button type="button" onClick={() => onChange(WORLD)} className={styles.reset}>
         {t("reset")}
       </button>
     </div>

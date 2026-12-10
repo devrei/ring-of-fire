@@ -1,0 +1,37 @@
+/* "Showing: [Philippines ×] [M 6+ ×] Reset" */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.lead {
+  color: var(--text-secondary);
+}
+
+/* One removable filter. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--chip-height);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface-1);
+  font-weight: 500;
+}
+
+.chip:hover {
+  background: var(--hover);
+}
+
+.reset {
+  height: var(--chip-height);
+  padding-inline: var(--space-2);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
