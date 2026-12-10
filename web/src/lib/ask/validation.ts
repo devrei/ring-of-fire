@@ -1,5 +1,7 @@
 export const MAX_QUESTION_LENGTH = 100;
-export const MAX_KEY_LENGTH = 100;
+// Real keys run long: Anthropic keys are about 108 characters and OpenAI
+// project keys over 160, so the cap only stops pasted junk.
+export const MAX_KEY_LENGTH = 256;
 
 const characters = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 
