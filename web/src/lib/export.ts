@@ -45,8 +45,15 @@ export function countryExportQuery(country: Country, limit?: number): string {
   return rowsQuery(`WHERE ${countrySqlPredicate(country)}`, limit);
 }
 
+/**
+ * Text that starts like a formula (=, +, -, @) gets a leading apostrophe so a
+ * spreadsheet shows it instead of running it. Numbers pass through unchanged:
+ * negative latitudes, longitudes and depths are data, not formulas.
+ */
 function spreadsheetSafe(value: unknown): string {
-  const text = value == null ? "" : String(value);
+  if (value == null) return "";
+  if (typeof value === "number") return String(value);
+  const text = String(value);
   return /^[=+\-@]/.test(text) ? `'${text}` : text;
 }
 

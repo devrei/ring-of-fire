@@ -43,6 +43,13 @@ test("CSV, TSV and JSON exports preserve columns and escape content", () => {
 
 test("CSV protects spreadsheet users from formula injection", () => {
   assert.match(rowsToCsv([{ ...row, place: "=IMPORTXML()" }]), /'=IMPORTXML/);
+  assert.match(rowsToTsv([{ ...row, place: "-1+1" }]), /'-1\+1/);
+});
+
+test("negative numbers export as numbers, not as protected text", () => {
+  const south = { ...row, latitude: -33.4, longitude: -70.6, depth_km: -1.2 };
+  assert.match(rowsToCsv([south]), /,-1\.2,.*,-33\.4,-70\.6$/m);
+  assert.match(rowsToTsv([south]), /\t-33\.4\t-70\.6$/m);
 });
 
 test("export filenames are stable and filesystem-safe", () => {
