@@ -6,7 +6,9 @@ Each of the 10 strongest quakes in our USGS catalogue is matched to the NOAA
 NCEI Significant Earthquake Database (public domain), which records deaths,
 damage and whether a tsunami followed. Matching uses date and place, because
 the two agencies give the same quake different IDs: within one UTC day either
-way (for quakes near midnight) and less than 300 km apart.
+way (for quakes near midnight), less than 300 km apart, and with magnitudes
+that agree to within 0.5, so a large aftershock nearby is not taken for the
+main shock.
 """
 
 import json
@@ -24,6 +26,7 @@ from .fetch import HEADERS
 NOAA = "https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/earthquakes"
 OUT = pathlib.Path("web/public/data/impact.json")
 MAX_KM = 300
+MAX_MAG_DIFF = 0.5  # agencies measure magnitude differently, but not by more
 
 
 def distance_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -35,7 +38,7 @@ def distance_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
 
 
 def match(quake: dict, records: list[dict]) -> dict | None:
-    """The NOAA record for a USGS quake: same or next day, nearest within MAX_KM."""
+    """The NOAA record for a USGS quake: within a day, similar magnitude, nearest within MAX_KM."""
     day = quake["day"]
     best, best_km = None, MAX_KM
     for r in records:
@@ -45,6 +48,9 @@ def match(quake: dict, records: list[dict]) -> dict | None:
         if rday not in (day, day + timedelta(days=1), day - timedelta(days=1)):
             continue
         if r.get("latitude") is None or r.get("longitude") is None:
+            continue
+        mag = r.get("eqMagnitude")
+        if mag is not None and abs(mag - quake["mag"]) > MAX_MAG_DIFF:
             continue
         km = distance_km(quake["lat"], quake["lon"], r["latitude"], r["longitude"])
         if km < best_km:

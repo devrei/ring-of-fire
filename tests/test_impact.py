@@ -4,7 +4,7 @@ from datetime import date
 
 from ringfire import impact
 
-TOHOKU = {"day": date(2011, 3, 11), "lat": 38.30, "lon": 142.37}
+TOHOKU = {"day": date(2011, 3, 11), "lat": 38.30, "lon": 142.37, "mag": 9.1}
 
 
 def rec(id, y, m, d, lat, lon, **extra):
@@ -16,6 +16,14 @@ def test_matches_same_day_and_nearest():
         rec(1, 2011, 3, 11, 36.0, 141.0),  # same day, ~280 km away
         rec(2, 2011, 3, 11, 38.3, 142.4),  # same day, right there
         rec(3, 2011, 3, 9, 38.3, 142.4),  # two days early: a foreshock
+    ]
+    assert impact.match(TOHOKU, records)["id"] == 2
+
+
+def test_skips_a_nearer_aftershock_of_other_magnitude():
+    records = [
+        rec(1, 2011, 3, 11, 38.3, 142.4, eqMagnitude=7.9),  # same day, right there: aftershock
+        rec(2, 2011, 3, 11, 38.1, 142.9, eqMagnitude=9.1),  # the main shock, a little further
     ]
     assert impact.match(TOHOKU, records)["id"] == 2
 
