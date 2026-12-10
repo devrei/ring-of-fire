@@ -1,11 +1,89 @@
 # Ring of Fire
 
-An earthquake explorer using USGS data, with a static website and Python data
-pipeline.
+Explore earthquakes around the world using real USGS data. Ring of Fire turns
+the catalogue into an interactive, multilingual website that runs queries in
+your browser without an application server.
 
-The browser-based AI question box accepts questions up to 100 characters.
-Providers that require an API key need a non-empty key of up to 100 characters
-without whitespace; the provider checks whether the key is valid.
+![Earthquake feed showing USGS events in the United States](docs/explorer.png)
+
+## What it does
+
+- Explore earthquakes since 2000 on a map or in a newest-first feed.
+- Filter by region, magnitude and date; explore charts, a calendar and
+  country pages; export matching data as CSV or JSON.
+- Compare the human impact of the ten strongest earthquakes using NOAA data.
+- Ask an optional AI agent questions about the catalogue. The agent can call
+  four checked data tools rather than run arbitrary SQL.
+- Use the explorer in English, Spanish, Filipino, Korean, Arabic or Hindi.
+
+## How it works
+
+Python downloads USGS records and prepares a DuckDB database. The pipeline
+exports a compressed Parquet file that DuckDB-WASM queries in the browser.
+The website uses Next.js, TypeScript, MapLibre and Recharts and can be
+exported as static files.
+
+```mermaid
+flowchart LR
+    USGS["USGS catalogue"] --> Python["Python data pipeline"]
+    Python --> DB["DuckDB database"]
+    DB --> Parquet["Parquet snapshot"]
+    DB --> Impact["Impact data preparation"]
+    NOAA["NOAA impact records"] --> Impact
+    Impact --> JSON["Impact JSON"]
+
+    subgraph Browser
+        App["Maps, feed and charts"] <--> Query["DuckDB-WASM"]
+        Agent["Optional AI agent"] <--> Tools["Checked data tools"]
+        Tools --> Query
+    end
+
+    Parquet --> Query
+    JSON --> App
+    JSON --> Tools
+    Agent <--> Model["Chosen AI provider or local Ollama"]
+    App <--> Agent
+```
+
+## Run locally
+
+You need Python 3.13 or later, [uv](https://docs.astral.sh/uv/) and Node.js 22.
+From the project root:
+
+```sh
+uv sync --locked
+uv run python -m ringfire.fetch
+uv run python -m ringfire.db
+uv run python -m ringfire.export
+uv run python -m ringfire.impact
+
+cd web
+npm ci
+npm run dev
+```
+
+Open the address printed by Next.js. The first download takes time and needs
+internet access to USGS and NOAA. The generated database and website data are
+not committed. Map layers are already included in the repository.
+
+To refresh the snapshot, run the four Python commands again before building or
+serving the site. The fetch step reuses historical yearly files and downloads
+the current year again; it does not refresh automatically. For a static export,
+run `npm run build -- --webpack` from `web/`; the result is in `web/out/`.
+Building also needs network access for the existing Google font downloads.
+
+## Optional AI questions
+
+In the explorer, open **Ask agent** and choose Anthropic, OpenAI, OpenRouter,
+or Ollama. Cloud providers require your own API key and may charge for use.
+The browser sends your question and tool results directly to the chosen
+provider. The key stays in browser memory unless you choose to remember it on
+the device. Ollama runs on your computer and requires its origin settings to
+allow the site.
+
+Questions and API keys are limited to 100 characters. Keys must also be
+non-empty and contain no whitespace; the provider checks whether a key is
+valid. Some valid provider keys may exceed this limit and will be rejected.
 
 ## Tests
 
@@ -22,3 +100,28 @@ npm test
 ```
 
 These tests do not require the generated earthquake dataset.
+
+Dependabot checks Python, npm and GitHub Actions dependencies weekly once the
+repository is on GitHub.
+
+## Data sources and limits
+
+- [USGS earthquake catalogue](https://earthquake.usgs.gov/earthquakes/search/):
+  public-domain earthquake records. The dataset includes events of magnitude
+  4.5 and above; the map displays magnitude 5 and above.
+- [NOAA NCEI Significant Earthquake Database](https://www.ngdc.noaa.gov/hazel/view/hazards/earthquake/search):
+  public-domain impact data. Records are matched by date and location, so
+  matches and missing impact figures should be interpreted with care.
+- [Natural Earth](https://www.naturalearthdata.com/): public-domain land and
+  borders. [PB2002 plate boundaries](https://github.com/fraxen/tectonicplates):
+  Peter Bird (2003), Hugo Ahlenius / Nordpil, ODC-BY 1.0.
+
+The site uses a snapshot, not a live warning feed. Coverage and data quality
+vary by location and time. The AI can make mistakes even when using the data
+tools; verify important claims against the source records. DuckDB-WASM is
+loaded from a CDN, so the explorer requires a network connection.
+
+## Licence
+
+The project code is licensed under the [MIT licence](LICENSE). Data sources
+retain their respective licences and attribution requirements above.
