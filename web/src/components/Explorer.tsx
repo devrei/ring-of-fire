@@ -18,6 +18,9 @@ import { LargestQuakes } from "./LargestQuakes";
 import { DEPTH_BANDS } from "./mapBands";
 import { QuakesPerYear } from "./QuakesPerYear";
 import { TopRegions } from "./TopRegions";
+import styles from "./Explorer.module.css";
+import ui from "./ui/controls.module.css";
+import { Panel, panelStyles } from "./ui/Panel";
 
 // MapLibre needs the browser (WebGL), so the map is never rendered at build time.
 const QuakeMap = dynamic(() => import("./QuakeMap").then((m) => m.QuakeMap), {
@@ -29,7 +32,7 @@ const AskBox = dynamic(() => import("./AskBox").then((m) => m.AskBox), { ssr: fa
 
 function MapLoading() {
   const t = useTranslations("map");
-  return <div className="h-full grid place-items-center text-sm text-[var(--text-secondary)]">{t("loading")}</div>;
+  return <div className={styles.mapLoading}>{t("loading")}</div>;
 }
 
 export function Explorer() {
@@ -46,21 +49,21 @@ export function Explorer() {
     <div className="flex flex-col gap-6">
       {regions.status === "done" && <AskBox regions={regionList} onShow={setFilter} />}
 
-      <section className="rounded-2xl border border-[var(--line)] bg-[var(--surface-1)] overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+      <Panel flush>
+        <div className={styles.mapBar}>
           <div>
-            <h2 className="text-lg font-semibold">{t("title")}</h2>
-            <p className="text-sm text-[var(--text-secondary)]">{t("hint")}</p>
+            <h2 className={panelStyles.title}>{t("title")}</h2>
+            <p className={panelStyles.note}>{t("hint")}</p>
           </div>
-          <div className="flex items-center gap-2">
-            <label htmlFor="region" className="text-sm font-medium">
+          <div className={ui.field}>
+            <label htmlFor="region" className={ui.label}>
               {t("region")}
             </label>
             <select
               id="region"
               value={filter.region ?? ""}
               onChange={(e) => setRegion(e.target.value || null)}
-              className="h-11 rounded-lg border border-[var(--line)] bg-[var(--surface-1)] px-3 text-sm"
+              className={ui.control}
             >
               <option value="">{t("world")}</option>
               {regions.status === "done" &&
@@ -74,22 +77,22 @@ export function Explorer() {
             </select>
           </div>
         </div>
-        <div className="h-[520px] bg-[var(--surface-0)]">
+        <div className={styles.map}>
           <QuakeMap filter={filter} onSelect={setRegion} />
         </div>
-        <ul className="flex flex-wrap gap-x-5 gap-y-1 px-5 py-3 text-sm text-[var(--text-secondary)]" aria-label={t("legend")}>
+        <ul className={styles.legend} aria-label={t("legend")}>
           {DEPTH_BANDS.map((b) => (
-            <li key={b.key} className="flex items-center gap-2">
-              <span className="inline-block size-3 rounded-full" style={{ background: `var(${b.color})` }} aria-hidden />
+            <li key={b.key} className={styles.legendItem}>
+              <span className={styles.swatch} style={{ background: `var(${b.color})` }} aria-hidden />
               {t(b.key)}
             </li>
           ))}
           <li>{t("larger")}</li>
         </ul>
-      </section>
+      </Panel>
 
-      <div className="flex flex-col gap-2">
-        <h2 className="text-2xl font-bold tracking-tight" aria-live="polite">
+      <div className={styles.selection}>
+        <h2 className={styles.selectionTitle} aria-live="polite">
           {filter.region ? regionName(filter.region, locale) : t("world")}
         </h2>
         <FilterChips filter={filter} onChange={setFilter} />
