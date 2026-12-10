@@ -12,6 +12,9 @@ ROWS = [
     '2025-01-05T10:00:00Z,-42,-16,10,5.2,mb,,,,,us,b2,2025-03-01T00:00:00Z,"southern Mid-Atlantic Ridge",earthquake,,,,,reviewed,us,us\n',
     '2025-01-06T10:00:00Z,35,139,100,4.8,mb,,,,,us,c3,2025-03-01T00:00:00Z,"12 km NNE of Tokyo, Japan",earthquake,,,,,reviewed,us,us\n',
     '2025-01-07T10:00:00Z,35,139,0,4.6,mb,,,,,us,d4,2025-03-01T00:00:00Z,"Fiji region",quarry blast,,,,,reviewed,us,us\n',
+    # postal codes instead of names
+    '2025-01-08T10:00:00Z,35.7,-117.5,8,4.9,ml,,,,,ci,e5,2025-03-01T00:00:00Z,"10 km NE of Ridgecrest, CA",earthquake,,,,,reviewed,ci,ci\n',
+    '2025-01-09T10:00:00Z,32.3,-115.3,10,4.7,ml,,,,,ci,f6,2025-03-01T00:00:00Z,"20 km S of Mexicali, B.C., MX",earthquake,,,,,reviewed,ci,ci\n',
 ]
 
 
@@ -24,7 +27,7 @@ def make_raw(tmp_path):
 def test_build_dedupes_and_keeps_newest(tmp_path):
     con = duckdb.connect()
     n = db.build(con, make_raw(tmp_path))
-    assert n == 3  # a1 once, b2, c3; the quarry blast is left out
+    assert n == 5  # a1 once, b2, c3, e5, f6; the quarry blast is left out
     assert con.execute("SELECT mag, mag_type FROM quakes WHERE id = 'a1'").fetchone() == (5.1, "mww")
 
 
@@ -36,4 +39,6 @@ def test_region_from_place(tmp_path):
         "a1": "Philippines",
         "b2": "southern Mid-Atlantic Ridge",
         "c3": "Japan",
+        "e5": "California",
+        "f6": "Mexico",
     }
