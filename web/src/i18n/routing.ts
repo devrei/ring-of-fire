@@ -9,12 +9,15 @@ export const routing = defineRouting({
 
 export type Locale = (typeof routing.locales)[number];
 
-/** Each language's own name (shown in the picker) and writing direction. */
-export const LANGUAGES: Record<Locale, { name: string; dir: "ltr" | "rtl" }> = {
-  en: { name: "English", dir: "ltr" },
-  es: { name: "Español", dir: "ltr" },
-  fil: { name: "Filipino (Tagalog)", dir: "ltr" },
-  ko: { name: "한국어", dir: "ltr" },
-  ar: { name: "العربية", dir: "rtl" },
-  hi: { name: "हिन्दी", dir: "ltr" },
+/**
+ * Each language's own name (shown in the picker), its English name (how the
+ * AI is told which language to answer in) and its writing direction.
+ */
+export const LANGUAGES: Record<Locale, { name: string; english: string; dir: "ltr" | "rtl" }> = {
+  en: { name: "English", english: "English", dir: "ltr" },
+  es: { name: "Español", english: "Spanish", dir: "ltr" },
+  fil: { name: "Filipino (Tagalog)", english: "Filipino (Tagalog)", dir: "ltr" },
+  ko: { name: "한국어", english: "Korean", dir: "ltr" },
+  ar: { name: "العربية", english: "Arabic", dir: "rtl" },
+  hi: { name: "हिन्दी", english: "Hindi", dir: "ltr" },
 };

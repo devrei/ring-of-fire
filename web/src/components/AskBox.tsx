@@ -6,6 +6,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
+import { LANGUAGES } from "@/i18n/routing";
 import type { Filter } from "@/lib/filter";
 import { askAgent, type Step } from "@/lib/ask/agent";
 import { PROVIDERS, type ProviderId, type Settings } from "@/lib/ask/providers";
@@ -17,15 +18,6 @@ import ui from "./ui/controls.module.css";
 import { Panel } from "./ui/Panel";
 
 const STORE = "ringfire.ai";
-// The model is told which language to answer in, by English name.
-const LANGUAGE_NAMES: Record<string, string> = {
-  en: "English",
-  es: "Spanish",
-  fil: "Filipino (Tagalog)",
-  ko: "Korean",
-  ar: "Arabic",
-  hi: "Hindi",
-};
 
 type Stored = Settings & { remember: boolean };
 
@@ -100,7 +92,7 @@ export function AskBox({ regions, onShow, embedded = false }: {
           impact: () => fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/data/impact.json`).then((r) => r.json()),
           show: onShow,
         },
-        LANGUAGE_NAMES[locale] ?? "English",
+        LANGUAGES[locale as keyof typeof LANGUAGES]?.english ?? "English",
         (step) => setSteps((s) => [...s, step]),
       );
       setAnswer(result.answer);
