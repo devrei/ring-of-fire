@@ -3,6 +3,7 @@
 // produce one of these; every chart and the map read it.
 
 import { sqlText } from "./sql.ts";
+import { regionSqlPredicate, UNITED_STATES_REGION } from "./regions.ts";
 
 export type Filter = {
   region: string | null;
@@ -15,6 +16,7 @@ export const CATALOGUE_MIN_MAG = 4.5; // the smallest quakes we downloaded
 export const CATALOGUE_START = "2000-01-01";
 
 export const WORLD: Filter = { region: null, minMagnitude: CATALOGUE_MIN_MAG, from: null, to: null };
+export const DEFAULT_FILTER: Filter = { ...WORLD, region: UNITED_STATES_REGION };
 
 export function isWorld(f: Filter): boolean {
   return !f.region && f.minMagnitude <= CATALOGUE_MIN_MAG && !f.from && !f.to;
@@ -23,7 +25,9 @@ export function isWorld(f: Filter): boolean {
 /** SQL conditions for a filter; `skipRegion` for charts that compare regions. */
 export function filterWhere(f: Filter, opts: { skipRegion?: boolean } = {}): string {
   const parts: string[] = [];
-  if (f.region && !opts.skipRegion) parts.push(`region = ${sqlText(f.region)}`);
+  if (f.region && !opts.skipRegion) {
+    parts.push(regionSqlPredicate(f.region));
+  }
   if (f.minMagnitude > CATALOGUE_MIN_MAG) parts.push(`mag >= ${Number(f.minMagnitude)}`);
   if (f.from) parts.push(`time >= ${sqlText(f.from)}::TIMESTAMPTZ`);
   if (f.to) parts.push(`time < (${sqlText(f.to)}::DATE + 1)::TIMESTAMPTZ`);

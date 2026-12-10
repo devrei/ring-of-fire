@@ -10,9 +10,15 @@ import maplibregl from "maplibre-gl";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 
-import { CATALOGUE_MIN_MAG, type Filter, isWorld } from "@/lib/filter";
+import {
+  CATALOGUE_MIN_MAG,
+  type Filter,
+  isWorld,
+} from "@/lib/filter";
 import { formatDate, formatNumber, placeName } from "@/lib/names";
 import { query } from "@/lib/quakes";
+import { regionMatches, regionMembers, UNITED_STATES_REGION } from "@/lib/regions";
+import { sqlText } from "@/lib/sql";
 
 type QuakeRow = { lon: number; lat: number; mag: number; depth: number; region: string; place: string; day: string };
 
@@ -25,7 +31,14 @@ const cssVar = (name: string) => getComputedStyle(document.documentElement).getP
 /** A MapLibre expression that is true for quakes inside the filter. */
 function inside(f: Filter): maplibregl.ExpressionSpecification {
   const all: maplibregl.ExpressionSpecification[] = [];
-  if (f.region) all.push(["==", ["get", "region"], f.region]);
+  if (f.region) {
+    const members = regionMembers(f.region);
+    all.push(
+      members
+        ? ["match", ["get", "region"], [...members], true, false]
+        : ["==", ["get", "region"], f.region],
+    );
+  }
   if (f.minMagnitude > CATALOGUE_MIN_MAG) all.push([">=", ["get", "mag"], f.minMagnitude]);
   if (f.from) all.push([">=", ["get", "day"], f.from]);
   if (f.to) all.push(["<=", ["get", "day"], f.to]);
@@ -51,11 +64,31 @@ function centreOf(rows: QuakeRow[]): [number, number] {
   return [(Math.atan2(y, x) * 180) / Math.PI, lat / rows.length];
 }
 
-export function QuakeMap(props: { filter: Filter; onSelect: (region: string) => void }) {
-  const { filter, onSelect } = props;
+function focusedCamera(rows: QuakeRow[]): { center: [number, number]; zoom: number } {
+  const center = centreOf(rows);
+  let longitudeRadius = 0;
+  let minLat = 90;
+  let maxLat = -90;
+  for (const row of rows) {
+    const delta = Math.abs(((row.lon - center[0] + 540) % 360) - 180);
+    longitudeRadius = Math.max(longitudeRadius, delta);
+    minLat = Math.min(minLat, row.lat);
+    maxLat = Math.max(maxLat, row.lat);
+  }
+  const span = Math.max(longitudeRadius * 2, maxLat - minLat, 2);
+  return { center, zoom: Math.max(1.8, Math.min(6, Math.log2(280 / span))) };
+}
+
+export function QuakeMap(props: {
+  filter: Filter;
+  onSelect?: (region: string) => void;
+  focus?: { regions: readonly string[]; ariaLabel: string };
+}) {
+  const { filter, onSelect, focus } = props;
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
   const rows = useRef<QuakeRow[]>([]);
+  const selectedRegion = useRef(filter.region);
   const t = useTranslations("map");
   const tp = useTranslations("place");
   const locale = useLocale();
@@ -65,7 +98,8 @@ export function QuakeMap(props: { filter: Filter; onSelect: (region: string) => 
   useEffect(() => {
     select.current = onSelect;
     text.current = { t, tp, locale };
-  }, [onSelect, t, tp, locale]);
+    selectedRegion.current = filter.region;
+  }, [filter.region, onSelect, t, tp, locale]);
 
   useEffect(() => {
     const m = new maplibregl.Map({
@@ -143,13 +177,16 @@ export function QuakeMap(props: { filter: Filter; onSelect: (region: string) => 
     });
     m.on("click", "quakes", (e) => {
       const r = e.features?.[0]?.properties?.region;
-      if (typeof r === "string") select.current(r);
+      if (typeof r === "string") select.current?.(r);
     });
 
     m.on("load", async () => {
+      const focusedWhere = focus
+        ? ` AND region IN (${focus.regions.map(sqlText).join(", ")})`
+        : "";
       rows.current = await query<QuakeRow>(`
         SELECT lon, lat, mag, depth_km AS depth, region, place, strftime(time, '%Y-%m-%d') AS day
-        FROM quakes WHERE mag >= ${MIN_MAG} ORDER BY mag
+        FROM quakes WHERE mag >= ${focus ? CATALOGUE_MIN_MAG : MIN_MAG}${focusedWhere} ORDER BY mag
       `);
       (m.getSource("quakes") as maplibregl.GeoJSONSource).setData({
         type: "FeatureCollection",
@@ -159,6 +196,12 @@ export function QuakeMap(props: { filter: Filter; onSelect: (region: string) => 
           geometry: { type: "Point", coordinates: [lon, lat] },
         })),
       });
+      if (focus && rows.current.length) {
+        m.jumpTo(focusedCamera(rows.current));
+        m.setPaintProperty("quakes", "circle-opacity", 0.9);
+      } else if (selectedRegion.current === UNITED_STATES_REGION) {
+        m.flyTo({ center: [-130, 45], zoom: 2, duration: 0 });
+      }
     });
 
     // Follow the device's light/dark switch while the page is open.
@@ -172,32 +215,39 @@ export function QuakeMap(props: { filter: Filter; onSelect: (region: string) => 
       m.setPaintProperty("quakes", "circle-color", paintFor(WORLD_VIEW).color);
     };
     scheme.addEventListener("change", recolour);
+    window.addEventListener("themechange", recolour);
     return () => {
       scheme.removeEventListener("change", recolour);
+      window.removeEventListener("themechange", recolour);
       m.remove();
     };
-  }, []);
+  }, [focus]);
 
   // Drill-down: fade quakes outside the filter; fly to the region, if one is chosen.
   const region = filter.region;
   useEffect(() => {
+    if (focus) return;
     const m = map.current;
     if (!m) return;
     const apply = () => m.setPaintProperty("quakes", "circle-opacity", paintFor(filter).opacity);
     if (m.isStyleLoaded()) apply();
     else m.once("idle", apply);
-  }, [filter]);
+  }, [filter, focus]);
   useEffect(() => {
+    if (focus) return;
     const m = map.current;
     if (!m) return;
     const fly = () => {
-      const inRegion = region ? rows.current.filter((r) => r.region === region) : [];
-      if (inRegion.length) m.flyTo({ center: centreOf(inRegion), zoom: 3.2, duration: 1200 });
+      const inRegion = region
+        ? rows.current.filter((row) => regionMatches(region, row.region))
+        : [];
+      if (region === UNITED_STATES_REGION) m.flyTo({ center: [-130, 45], zoom: 2, duration: 1200 });
+      else if (inRegion.length) m.flyTo({ center: centreOf(inRegion), zoom: 3.2, duration: 1200 });
       else if (!region) m.flyTo({ center: [165, 5], zoom: 1.75, duration: 1200 });
     };
     if (m.isStyleLoaded() && rows.current.length) fly();
     else m.once("idle", fly);
-  }, [region]);
+  }, [focus, region]);
 
-  return <div ref={box} className="h-full w-full" role="img" aria-label={t("aria")} />;
+  return <div ref={box} className="h-full w-full" role="img" aria-label={focus?.ariaLabel ?? t("aria")} />;
 }

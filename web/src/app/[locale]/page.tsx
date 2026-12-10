@@ -1,7 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Explorer } from "@/components/Explorer";
-import { LanguagePicker } from "@/components/LanguagePicker";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 
 import styles from "./page.module.css";
 
@@ -10,20 +11,29 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   setRequestLocale(locale);
   const t = await getTranslations();
   const review = t("footer.review");
+  const labels = {
+    navigation: t("nav.label"), home: t("nav.home"), reports: t("nav.reports"),
+    charts: t("nav.charts"), countries: t("nav.countries"), caseStudy: t("nav.caseStudy"),
+  };
   return (
-    <main className={styles.page}>
-      <header className={styles.header}>
-        <div>
-          <h1 className={styles.title}>{t("header.title")}</h1>
-          <p className={styles.intro}>{t("header.intro")}</p>
-        </div>
-        <LanguagePicker label={t("header.language")} />
-      </header>
-      <Explorer />
-      <footer className={styles.footer}>
-        <p>{t("footer.credits")}</p>
-        {review && <p>{review}</p>}
-      </footer>
-    </main>
+    <>
+      <SiteHeader
+        locale={locale} active="reports" labels={labels} languageLabel={t("header.language")}
+        theme={{ label: t("theme.label"), system: t("theme.system"), light: t("theme.light"), dark: t("theme.dark") }}
+      />
+      <main className={styles.page}>
+        <header className={styles.header}>
+          <div>
+            <h1 className={styles.title}>{t("header.title")}</h1>
+            <p className={styles.intro}>{t("header.intro")}</p>
+          </div>
+        </header>
+        <Explorer />
+      </main>
+      <SiteFooter
+        locale={locale} labels={labels} credit={t("footer.credits")}
+        review={review || undefined}
+      />
+    </>
   );
 }
