@@ -5,8 +5,7 @@ import { useState } from "react";
 
 import { DEFAULT_FILTER, type Filter } from "@/lib/filter";
 import { regionName } from "@/lib/names";
-import { agentRegions, REGION_COUNTS_SQL, type RegionCount } from "@/lib/regions";
-import { useQuery } from "@/lib/useQuery";
+import { useRegions } from "@/lib/useRegions";
 
 import { AgentDrawer } from "./AgentDrawer";
 import { DataWorkbench } from "./DataWorkbench";
@@ -26,16 +25,15 @@ export function ChartsExplorer() {
   const setRegion = (region: string | null) => setFilter((current) => ({ ...current, region }));
   const selectDay = (day: string) => setFilter((current) => ({ ...current, from: day, to: day }));
   const clearDates = () => setFilter((current) => ({ ...current, from: null, to: null }));
-  const regions = useQuery<RegionCount>(REGION_COUNTS_SQL);
-  const rows = regions.status === "done" ? regions.rows : [];
+  const regions = useRegions();
 
   return (
     <div className={styles.stack}>
-      {regions.status === "done" && <AgentDrawer regions={agentRegions(rows)} onShow={setFilter} />}
+      {regions.loaded && <AgentDrawer regions={regions.forAgent} onShow={setFilter} />}
 
       <Panel level={2} title={t("filtersTitle")} note={t("filtersNote")}>
         <div className={styles.filterBar}>
-          <RegionPicker id="chart-region" region={filter.region} regions={rows} onChange={setRegion} />
+          <RegionPicker id="chart-region" region={filter.region} regions={regions.rows} onChange={setRegion} />
           <FilterChips filter={filter} onChange={setFilter} />
         </div>
       </Panel>
