@@ -6,23 +6,7 @@
 // Intl.DisplayNames). Town names and sea areas ("Fiji region") have no
 // reliable translation source, so they stay as USGS writes them.
 
-// Country names USGS uses that differ from the browser's English list.
-const ALIASES: Record<string, string> = {
-  Turkey: "TR",
-  Burma: "MM",
-  "Burma (Myanmar)": "MM",
-  Myanmar: "MM",
-  "Ivory Coast": "CI",
-  "East Timor": "TL",
-  "Timor Leste": "TL",
-  "Democratic Republic of the Congo": "CD",
-  Congo: "CG",
-  "Federated States of Micronesia": "FM",
-  "Cape Verde": "CV",
-  Swaziland: "SZ",
-  Macedonia: "MK",
-  "Czech Republic": "CZ",
-};
+import { USGS_COUNTRY_ALIASES } from "./countries.ts";
 
 let codeByName: Map<string, string> | null = null;
 const namesIn = new Map<string, Intl.DisplayNames>();
@@ -45,7 +29,7 @@ function countryCode(name: string): string | undefined {
       }
     }
   }
-  return ALIASES[name] ?? codeByName.get(name);
+  return USGS_COUNTRY_ALIASES[name] ?? codeByName.get(name);
 }
 
 /** A region or country name in the viewer's language, when we can translate it. */
