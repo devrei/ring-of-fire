@@ -76,6 +76,36 @@
   color: var(--text-primary);
 }
 
+.nav a.demoLink {
+  gap: var(--space-2);
+  min-height: 2.3rem;
+  margin-block: 0.35rem;
+  border: 1px solid color-mix(in srgb, var(--depth-1) 75%, var(--text-primary));
+  border-radius: var(--radius-pill);
+  background: var(--depth-1);
+  color: #111;
+  font-weight: 750;
+  box-shadow: 0 0.35rem 1rem color-mix(in srgb, var(--depth-1) 24%, transparent);
+}
+
+.nav a.demoLink:hover {
+  background: color-mix(in srgb, var(--depth-1) 88%, white);
+  color: #111;
+}
+
+.nav a.demoLink[aria-current="page"] {
+  border-color: var(--text-primary);
+  box-shadow:
+    0 0 0 2px var(--surface-0),
+    0 0 0 4px var(--depth-2);
+  color: #111;
+}
+
+.demoLink span {
+  font-size: var(--text-base);
+  line-height: 1;
+}
+
 .brand:focus-visible,
 .nav a:focus-visible {
   outline: 2px solid var(--text-primary);

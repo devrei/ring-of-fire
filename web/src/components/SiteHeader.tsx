@@ -46,8 +46,14 @@ export function SiteHeader(props: {
       </div>
       <nav className={styles.nav} aria-label={labels.navigation}>
         {links.map((link) => (
-          <Link key={link.section} href={link.href} aria-current={active === link.section ? "page" : undefined}>
+          <Link
+            key={link.section}
+            href={link.href}
+            className={link.section === "reports" ? styles.demoLink : undefined}
+            aria-current={active === link.section ? "page" : undefined}
+          >
             {link.label}
+            {link.section === "reports" && <span aria-hidden="true">↗</span>}
           </Link>
         ))}
       </nav>

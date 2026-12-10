@@ -447,3 +447,11 @@ model identifier). Final prompt:
 > shadows, calm observational mood. No text, labels, logos, watermark, damage,
 > collapsed buildings, lava, flames, eruption, tsunami, smoke, emergency
 > vehicles, fake scientific overlays, oversaturated HDR, or fantasy terrain.
+
+## Primary live-demo navigation — 2026-12-10
+
+The shared header now treats Live demo as the primary navigation action: a
+filled accent pill with an external-direction arrow, stronger weight, hover
+feedback, visible keyboard focus, and an outlined current-page state. Other
+section links and all footer navigation remain visually quiet, preserving one
+clear call to action from the landing and recruiter pages.
