@@ -74,6 +74,7 @@ def main() -> None:
     with duckdb.connect(str(DB), read_only=True) as con:
         con.execute("SET TimeZone = 'UTC'")
         cols = ["id", "day", "mag", "lat", "lon", "depth_km", "place"]
+        # Equal magnitudes list the earlier quake first, like the site's own lists.
         top = [
             dict(zip(cols, row))
             for row in con.execute(

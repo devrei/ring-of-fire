@@ -109,7 +109,7 @@ export async function runTool(name: string, args: Record<string, unknown>, env: 
           ok: true,
           result: await env.query(`
             SELECT strftime(time, '%Y-%m-%d') AS date_utc, mag AS magnitude, depth_km, place, region
-            FROM quakes ${filterWhere(f)} ORDER BY mag DESC, time DESC LIMIT ${limit}`),
+            FROM quakes ${filterWhere(f)} ORDER BY mag DESC, time LIMIT ${limit}`),
         };
       }
       case "human_impact":

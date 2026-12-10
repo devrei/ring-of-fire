@@ -19,7 +19,7 @@ export function LargestQuakes({ filter }: { filter: Filter }) {
   const locale = useLocale();
   const q = useQuery<Row>(`
     SELECT strftime(time, '%Y-%m-%d') AS day, mag, depth_km AS depth, place
-    FROM quakes ${filterWhere(filter)} ORDER BY mag DESC, time DESC LIMIT 10
+    FROM quakes ${filterWhere(filter)} ORDER BY mag DESC, time LIMIT 10
   `);
   return (
     <Panel title={filter.region ? t("titleIn", { region: regionName(filter.region, locale) }) : t("title")}>
