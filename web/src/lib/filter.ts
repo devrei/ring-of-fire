@@ -22,7 +22,10 @@ export function isWorld(f: Filter): boolean {
   return !f.region && f.minMagnitude <= CATALOGUE_MIN_MAG && !f.from && !f.to;
 }
 
-/** SQL conditions for a filter; `skipRegion` for charts that compare regions. */
+/**
+ * SQL conditions for a filter; `skipRegion` for charts that compare regions.
+ * The map applies the same rules in its own form (inside() in QuakeMap.tsx).
+ */
 export function filterWhere(f: Filter, opts: { skipRegion?: boolean } = {}): string {
   const parts: string[] = [];
   if (f.region && !opts.skipRegion) {

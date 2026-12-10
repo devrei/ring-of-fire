@@ -10,11 +10,7 @@ import maplibregl from "maplibre-gl";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 
-import {
-  CATALOGUE_MIN_MAG,
-  type Filter,
-  isWorld,
-} from "@/lib/filter";
+import { CATALOGUE_MIN_MAG, type Filter, isWorld, WORLD } from "@/lib/filter";
 import { formatDate, formatNumber, placeName } from "@/lib/names";
 import { query } from "@/lib/quakes";
 import { regionMatches, regionMembers, UNITED_STATES_REGION } from "@/lib/regions";
@@ -23,12 +19,18 @@ import { sqlText } from "@/lib/sql";
 type QuakeRow = { lon: number; lat: number; mag: number; depth: number; region: string; place: string; day: string };
 
 const MIN_MAG = 5;
-const WORLD_VIEW: Filter = { region: null, minMagnitude: CATALOGUE_MIN_MAG, from: null, to: null };
+// Opening view: the Pacific, so the Ring of Fire fills the globe.
+const WORLD_CAMERA = { center: [165, 5] as [number, number], zoom: 1.75 };
+// The U.S. spans Alaska to the east coast, so it gets a fixed view instead of a centre of its quakes.
+const US_CAMERA = { center: [-130, 45] as [number, number], zoom: 2 };
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const geo = (name: string) => new URL(`${base}/geo/${name}`, window.location.href).href;
 const cssVar = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
-/** A MapLibre expression that is true for quakes inside the filter. */
+/**
+ * A MapLibre expression that is true for quakes inside the filter: the map's
+ * copy of filterWhere in lib/filter.ts. Change the two together.
+ */
 function inside(f: Filter): maplibregl.ExpressionSpecification {
   const all: maplibregl.ExpressionSpecification[] = [];
   if (f.region) {
@@ -104,8 +106,7 @@ export function QuakeMap(props: {
   useEffect(() => {
     const m = new maplibregl.Map({
       container: box.current!,
-      center: [165, 5],
-      zoom: 1.75,
+      ...WORLD_CAMERA,
       attributionControl: { compact: true, customAttribution: "Natural Earth · Plates: Bird 2003 · USGS" },
       style: {
         version: 8,
@@ -137,7 +138,7 @@ export function QuakeMap(props: {
                 1, ["interpolate", ["linear"], ["get", "mag"], 5, 1.2, 7, 4, 9, 10],
                 6, ["interpolate", ["linear"], ["get", "mag"], 5, 4, 7, 12, 9, 30],
               ],
-              "circle-color": paintFor(WORLD_VIEW).color,
+              "circle-color": paintFor(WORLD).color,
               "circle-opacity": 0.8,
               "circle-stroke-color": cssVar("--map-ocean"),
               "circle-stroke-width": 0.5,
@@ -200,7 +201,7 @@ export function QuakeMap(props: {
         m.jumpTo(focusedCamera(rows.current));
         m.setPaintProperty("quakes", "circle-opacity", 0.9);
       } else if (selectedRegion.current === UNITED_STATES_REGION) {
-        m.flyTo({ center: [-130, 45], zoom: 2, duration: 0 });
+        m.flyTo({ ...US_CAMERA, duration: 0 });
       }
     });
 
@@ -212,7 +213,7 @@ export function QuakeMap(props: {
       m.setPaintProperty("borders", "line-color", cssVar("--map-border"));
       m.setPaintProperty("plates", "line-color", cssVar("--map-plate"));
       m.setPaintProperty("quakes", "circle-stroke-color", cssVar("--map-ocean"));
-      m.setPaintProperty("quakes", "circle-color", paintFor(WORLD_VIEW).color);
+      m.setPaintProperty("quakes", "circle-color", paintFor(WORLD).color);
     };
     scheme.addEventListener("change", recolour);
     window.addEventListener("themechange", recolour);
@@ -241,9 +242,9 @@ export function QuakeMap(props: {
       const inRegion = region
         ? rows.current.filter((row) => regionMatches(region, row.region))
         : [];
-      if (region === UNITED_STATES_REGION) m.flyTo({ center: [-130, 45], zoom: 2, duration: 1200 });
+      if (region === UNITED_STATES_REGION) m.flyTo({ ...US_CAMERA, duration: 1200 });
       else if (inRegion.length) m.flyTo({ center: centreOf(inRegion), zoom: 3.2, duration: 1200 });
-      else if (!region) m.flyTo({ center: [165, 5], zoom: 1.75, duration: 1200 });
+      else if (!region) m.flyTo({ ...WORLD_CAMERA, duration: 1200 });
     };
     if (m.isStyleLoaded() && rows.current.length) fly();
     else m.once("idle", fly);
