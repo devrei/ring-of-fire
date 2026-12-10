@@ -234,5 +234,11 @@
   "to": "Until {date}",
   "remove": "Remove: {what}",
   "reset": "Show everything"
+ },
+ "share": {
+  "label": "Share",
+  "title": "Share this page",
+  "copied": "Link copied",
+  "failed": "Couldn't copy the link"
  }
 }

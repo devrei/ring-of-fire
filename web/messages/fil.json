@@ -234,5 +234,11 @@
   "to": "Hanggang {date}",
   "remove": "Alisin: {what}",
   "reset": "Ipakita lahat"
+ },
+ "share": {
+  "label": "Ibahagi",
+  "title": "Ibahagi ang pahinang ito",
+  "copied": "Nakopya ang link",
+  "failed": "Hindi makopya ang link"
  }
 }
