@@ -1,0 +1,18 @@
+/* Page-wide defaults: the few rules that are not tied to one component. */
+
+body {
+  background: var(--surface-0);
+  color: var(--text-primary);
+  /* Latin letters from Geist; Korean, Arabic or Hindi letters from the page's script font. */
+  font-family: var(--font-latin), var(--font-script, system-ui), system-ui, sans-serif;
+}
+
+/* Text for screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

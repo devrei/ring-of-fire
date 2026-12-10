@@ -1,59 +1,12 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/base.css";
 
 /*
- * Colour roles. These are the data-viz reference defaults; the project's own
- * palette (light and dark) replaces them after the palette design round.
- * Light and dark are each chosen, not an automatic inversion.
+ * Tailwind is kept for small layout glue only (flex, grid, gap on page
+ * wrappers). How each component looks lives in its own .module.css.
  */
-:root {
-  color-scheme: light;
-  --surface-0: #f6f7f9;
-  --surface-1: #ffffff;
-  --text-primary: #191919;
-  --text-secondary: #5f5f5f;
-  --line: #e3e5e8;
-  --grid: #eceef1;
-  --axis: #c9ccd1;
-  --hover: rgba(25, 25, 25, 0.06);
-  --series-1: #257de0;
-  --map-ocean: #e9eef3;
-  --map-land: #ffffff;
-  --map-border: #d3d9e0;
-  --map-plate: #7a8594;
-  --depth-1: #f47230;
-  --depth-2: #b8460f;
-  --depth-3: #6e2604;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --surface-0: #111111;
-    --surface-1: #191919;
-    --text-primary: #efefef;
-    --text-secondary: #9c9c9c;
-    --line: #2c2c2c;
-    --grid: #262626;
-    --axis: #3d3d3d;
-    --hover: rgba(239, 239, 239, 0.07);
-    --series-1: #338ced;
-    --map-ocean: #0d1117;
-    --map-land: #20252d;
-    --map-border: #343b46;
-    --map-plate: #8a94a3;
-    --depth-1: #ffb07c;
-    --depth-2: #f47230;
-    --depth-3: #b8460f;
-  }
-}
 
 @theme inline {
   --font-sans: var(--font-latin);
-}
-
-body {
-  background: var(--surface-0);
-  color: var(--text-primary);
-  /* Latin letters from Geist; Korean, Arabic or Hindi letters from the page's script font. */
-  font-family: var(--font-latin), var(--font-script, system-ui), system-ui, sans-serif;
 }
