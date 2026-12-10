@@ -35,7 +35,12 @@ async function open(): Promise<duckdb.AsyncDuckDBConnection> {
 
 /** Run SQL against the quakes view and return plain objects. */
 export async function query<T>(sql: string): Promise<T[]> {
-  ready ??= open();
+  // Share one load between all queries, but forget a failed one (a network
+  // blip fetching DuckDB from the CDN) so the next query tries again.
+  ready ??= open().catch((error: unknown) => {
+    ready = null;
+    throw error;
+  });
   const conn = await ready;
   const table = await conn.query(sql);
   // DuckDB returns 64-bit integers as BigInt; charts want plain numbers.
