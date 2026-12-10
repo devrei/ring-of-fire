@@ -3,7 +3,7 @@
 // Results go back to the model as JSON, so every number in its answer comes
 // from the real data, not from its memory.
 
-import { filterWhere, type Filter } from "../filter.ts";
+import { CATALOGUE_START, filterWhere, type Filter } from "../filter.ts";
 import { checkFilter, type AiFilter } from "./check.ts";
 
 export type ToolSpec = { name: string; description: string; parameters: Record<string, unknown> };
@@ -18,7 +18,7 @@ const filterProps = {
 export const TOOLS: ToolSpec[] = [
   {
     name: "count_earthquakes",
-    description: "Count earthquakes matching a filter, grouped by year, month or region (largest groups first for region), or one total.",
+    description: "Count earthquakes matching a filter, grouped by year, month or region (the 25 largest regions, with a summary of all), or one total.",
     parameters: {
       type: "object",
       properties: { ...filterProps, group_by: { type: "string", enum: ["none", "year", "month", "region"] } },
@@ -81,6 +81,33 @@ export function summarise(rows: CountRow[]): { total: number; busiest: CountRow 
   return { total, busiest, quietest };
 }
 
+/** How many region groups go back to the model; the summary still covers them all. */
+const REGION_ROWS = 25;
+
+/**
+ * Every year or month from `from` to `to` (YYYY-MM-DD), with 0 where the
+ * database returned no row, so the quietest period can be an empty one.
+ */
+export function fillPeriods(rows: CountRow[], group: "year" | "month", from: string, to: string): CountRow[] {
+  const counts = new Map(rows.map((r) => [String(r[group]), r.earthquakes]));
+  const filled: CountRow[] = [];
+  let year = Number(from.slice(0, 4));
+  let month = group === "year" ? 1 : Number(from.slice(5, 7));
+  const lastYear = Number(to.slice(0, 4));
+  const lastMonth = group === "year" ? 1 : Number(to.slice(5, 7));
+  while (year < lastYear || (year === lastYear && month <= lastMonth)) {
+    const key = group === "year" ? String(year) : `${year}-${String(month).padStart(2, "0")}`;
+    filled.push({ [group]: group === "year" ? year : key, earthquakes: counts.get(key) ?? 0 });
+    if (group === "year" || month === 12) {
+      year++;
+      month = 1;
+    } else {
+      month++;
+    }
+  }
+  return filled;
+}
+
 /** Run one tool call. Problems come back as { ok: false } with a reason the model can act on. */
 export async function runTool(name: string, args: Record<string, unknown>, env: ToolEnv): Promise<ToolOutcome> {
   try {
@@ -94,12 +121,17 @@ export async function runTool(name: string, args: Record<string, unknown>, env: 
         }
         const key = { year: "year(time)", month: "strftime(time, '%Y-%m')", region: "region" }[String(group)];
         if (!key) throw new ToolError('group_by must be "none", "year", "month" or "region"');
-        const order = group === "region" ? "earthquakes DESC LIMIT 25" : "1";
-        const rows = await env.query<Record<string, number | string>>(
+        const order = group === "region" ? "earthquakes DESC" : "1";
+        const found = await env.query<CountRow>(
           `SELECT ${key} AS ${group}, count(*) AS earthquakes FROM quakes ${where} GROUP BY 1 ORDER BY ${order}`,
         );
         // The tool does the arithmetic (busiest, quietest, total) so the model
         // only has to read it: models misread long lists more often than you'd think.
+        // The summary covers every group, even when only some rows go back.
+        if (group === "region") {
+          return { ok: true, result: { ...summarise(found), regions: found.length, rows: found.slice(0, REGION_ROWS) } };
+        }
+        const rows = fillPeriods(found, group as "year" | "month", f.from ?? CATALOGUE_START, f.to ?? env.today);
         return { ok: true, result: { ...summarise(rows), rows } };
       }
       case "strongest_earthquakes": {
