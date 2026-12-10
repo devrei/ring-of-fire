@@ -3,6 +3,10 @@
 An earthquake explorer using USGS data, with a static website and Python data
 pipeline.
 
+The browser-based AI question box accepts questions up to 100 characters.
+Providers that require an API key need a non-empty key of up to 100 characters
+without whitespace; the provider checks whether the key is valid.
+
 ## Tests
 
 GitHub Actions runs the Python and web tests on pushes and pull requests.

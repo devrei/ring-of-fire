@@ -1,0 +1,18 @@
+export const MAX_QUESTION_LENGTH = 100;
+export const MAX_KEY_LENGTH = 100;
+
+const characters = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+
+export function validateQuestion(question: string): "empty" | "tooLong" | null {
+  if (!question.trim()) return "empty";
+  if (Array.from(characters.segment(question)).length > MAX_QUESTION_LENGTH) return "tooLong";
+  return null;
+}
+
+export function validateKey(key: string, needsKey: boolean): "missing" | "whitespace" | "tooLong" | null {
+  if (!needsKey) return null;
+  if (!key) return "missing";
+  if (/\s/u.test(key)) return "whitespace";
+  if (Array.from(characters.segment(key)).length > MAX_KEY_LENGTH) return "tooLong";
+  return null;
+}

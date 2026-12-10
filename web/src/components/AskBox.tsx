@@ -9,6 +9,7 @@ import { useState } from "react";
 import type { Filter } from "@/lib/filter";
 import { askAgent, type Step } from "@/lib/ask/agent";
 import { PROVIDERS, type ProviderId, type Settings } from "@/lib/ask/providers";
+import { MAX_KEY_LENGTH, MAX_QUESTION_LENGTH, validateKey, validateQuestion } from "@/lib/ask/validation";
 import { query } from "@/lib/quakes";
 
 import styles from "./AskBox.module.css";
@@ -64,7 +65,10 @@ export function AskBox({ regions, onShow, embedded = false }: {
   const [steps, setSteps] = useState<Step[]>([]);
 
   const provider = PROVIDERS[settings.provider];
-  const ready = settings.model.trim() !== "" && (!provider.needsKey || settings.key.trim() !== "");
+  const keyError = validateKey(settings.key, provider.needsKey);
+  const invalidKey = keyError === "whitespace" || keyError === "tooLong";
+  const questionError = validateQuestion(question);
+  const ready = settings.model.trim() !== "" && !keyError;
 
   const update = (next: Partial<Stored>) => {
     const s = { ...settings, ...next };
@@ -75,7 +79,12 @@ export function AskBox({ regions, onShow, embedded = false }: {
   };
 
   async function ask(q: string) {
-    if (!q.trim() || !ready || busy) return;
+    const invalidQuestion = validateQuestion(q);
+    if (invalidQuestion) {
+      setError(t(invalidQuestion === "empty" ? "questionRequired" : "questionLimit", { max: MAX_QUESTION_LENGTH }));
+      return;
+    }
+    if (!ready || busy) return;
     setBusy(true);
     setAnswer(null);
     setError(null);
@@ -120,15 +129,20 @@ export function AskBox({ regions, onShow, embedded = false }: {
           onChange={(e) => setQuestion(e.target.value)}
           placeholder={t("placeholder")}
           className={`${ui.input} ${styles.question}`}
+          aria-describedby="question-limit"
+          aria-invalid={questionError === "tooLong"}
         />
         <button
           type="submit"
-          disabled={!ready || busy || !question.trim()}
+          disabled={!ready || busy || !!questionError}
           className={`${ui.primary} ${styles.ask}`}
         >
           {busy ? t("working") : t("button")}
         </button>
       </form>
+      <p id="question-limit" className={questionError === "tooLong" ? styles.error : styles.muted}>
+        {t("questionLimit", { max: MAX_QUESTION_LENGTH })}
+      </p>
       <div className={styles.examples}>
         <span className={styles.muted}>{t("try")}</span>
         {(["ex1", "ex2", "ex3"] as const).map((k) => (
@@ -145,7 +159,7 @@ export function AskBox({ regions, onShow, embedded = false }: {
           </button>
         ))}
       </div>
-      {!ready && <p className={styles.muted}>{t("needKey")}</p>}
+      {!ready && !invalidKey && <p className={styles.muted}>{t("needKey")}</p>}
 
       <div aria-live="polite" className={styles.result}>
         {answer && <p className={styles.answer}>{answer}</p>}
@@ -193,7 +207,14 @@ export function AskBox({ regions, onShow, embedded = false }: {
                 value={settings.key}
                 onChange={(e) => update({ key: e.target.value })}
                 className={ui.input}
+                aria-invalid={invalidKey}
+                aria-describedby={invalidKey ? "key-error" : undefined}
               />
+              {invalidKey && (
+                <span id="key-error" className={styles.error}>
+                  {keyError === "whitespace" ? t("keyWhitespace") : t("keyLimit", { max: MAX_KEY_LENGTH })}
+                </span>
+              )}
             </label>
           )}
           <label className={`${ui.field} ${ui.stacked}`}>

@@ -4,6 +4,7 @@
 // and Ollama on the visitor's own computer).
 
 import type { ToolSpec } from "./tools.ts";
+import { MAX_KEY_LENGTH, MAX_QUESTION_LENGTH, validateKey, validateQuestion } from "./validation.ts";
 
 export type ProviderId = "anthropic" | "openai" | "openrouter" | "ollama";
 
@@ -115,5 +116,13 @@ function openaiStyle(s: Settings, system: string, question: string, tools: ToolS
 }
 
 export function startConversation(s: Settings, system: string, question: string, tools: ToolSpec[]): Conversation {
+  const questionError = validateQuestion(question);
+  if (questionError === "empty") throw new Error("A question is required.");
+  if (questionError === "tooLong") throw new Error(`The question must be at most ${MAX_QUESTION_LENGTH} characters.`);
+  const keyError = validateKey(s.key, PROVIDERS[s.provider].needsKey);
+  if (keyError === "missing") throw new Error("An API key is required.");
+  if (keyError === "whitespace") throw new Error("The API key must not contain whitespace.");
+  if (keyError === "tooLong") throw new Error(`The API key must be at most ${MAX_KEY_LENGTH} characters.`);
+  if (!s.model.trim()) throw new Error("A model is required.");
   return s.provider === "anthropic" ? anthropic(s, system, question, tools) : openaiStyle(s, system, question, tools);
 }
