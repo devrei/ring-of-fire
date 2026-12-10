@@ -17,7 +17,7 @@ class Source:
 
 # USGS FDSN event web service. It returns at most 20,000 events per request,
 # so we ask for one year at a time (about 7,000 quakes of magnitude 4.5+ a
-year; the busiest so far had 9,585).
+# year; the busiest so far had 9,585).
 USGS_QUERY = "https://earthquake.usgs.gov/fdsnws/event/1/query"
 USGS_COUNT = "https://earthquake.usgs.gov/fdsnws/event/1/count"
 USGS_LIMIT = 20_000
