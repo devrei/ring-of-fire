@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+/data/
+*.duckdb
+*.pmtiles
+node_modules/
+.next/
+
+# Private planning notes, kept out of the repo
+/docs/PLAN.md

@@ -1,0 +1,14 @@
+[project]
+name = "ringfire"
+version = "0.1.0"
+description = "Charts and reports of the world's earthquakes, questioned in plain English"
+requires-python = ">=3.13"
+license = "MIT"
+dependencies = ["duckdb>=1.2"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
