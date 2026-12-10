@@ -1,0 +1,106 @@
+.launcher {
+  position: fixed;
+  z-index: 20;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding-inline: var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--depth-1) 70%, var(--line));
+  border-radius: var(--radius-pill);
+  background: var(--depth-1);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.2);
+  color: #111;
+  font-size: var(--text-sm);
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.launcher:hover { filter: brightness(1.05); }
+.launcher:focus-visible { outline: 3px solid var(--text-primary); outline-offset: 3px; }
+
+.drawer {
+  width: min(32rem, 100%);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--line);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  box-shadow: -1rem 0 3rem rgb(0 0 0 / 0.2);
+}
+
+.drawer::backdrop {
+  background: rgb(0 0 0 / 0.42);
+  backdrop-filter: blur(2px);
+}
+
+.drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-1);
+}
+
+.header h2 {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.header p {
+  max-width: 42ch;
+  margin-top: var(--space-1);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.close {
+  display: grid;
+  flex: none;
+  width: var(--control-height);
+  height: var(--control-height);
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.close:hover { background: var(--hover); }
+.close:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+
+.body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-5);
+  overflow-y: auto;
+}
+
+@media (max-width: 32rem) {
+  .launcher {
+    width: 3.25rem;
+    height: 3.25rem;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .launcher span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .drawer { width: 100%; }
+}

@@ -2,7 +2,6 @@
 
 // Shared explorer state only. The view panel, feed and charts own their rendering.
 
-import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -12,14 +11,12 @@ import { regionName } from "@/lib/names";
 import { agentRegions, REGION_COUNTS_SQL, type RegionCount } from "@/lib/regions";
 import { useQuery } from "@/lib/useQuery";
 
+import { AgentDrawer } from "./AgentDrawer";
 import { ExplorerViewPanel } from "./ExplorerViewPanel";
 import { FilterChips } from "./FilterChips";
 import { ImpactTable } from "./ImpactTable";
 import { LargestQuakes } from "./LargestQuakes";
 import styles from "./Explorer.module.css";
-// The question box reads saved settings from this browser, so it also renders in the browser only.
-const AskBox = dynamic(() => import("./AskBox").then((m) => m.AskBox), { ssr: false });
-
 export function Explorer() {
   const t = useTranslations("map");
   const locale = useLocale();
@@ -31,7 +28,7 @@ export function Explorer() {
 
   return (
     <div className="flex flex-col gap-6">
-      {regions.status === "done" && <AskBox regions={regionList} onShow={setFilter} />}
+      {regions.status === "done" && <AgentDrawer regions={regionList} onShow={setFilter} />}
 
       <ExplorerViewPanel
         filter={filter}

@@ -1,4 +1,10 @@
 /* Question input and Ask button on one line; the button wraps under on narrow screens. */
+.embedded {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
 .form {
   display: flex;
   flex-wrap: wrap;
@@ -96,6 +102,10 @@
   .settingsGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+.embedded .settingsGrid {
+  grid-template-columns: 1fr;
 }
 
 .remember {

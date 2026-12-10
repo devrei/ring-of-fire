@@ -97,6 +97,8 @@
  },
  "ask": {
   "title": "Ask the earthquake agent",
+  "launcher": "Ask agent",
+  "close": "Close earthquake agent",
   "placeholder": "e.g. Which year had the most earthquakes in the Philippines?",
   "button": "Ask",
   "working": "Looking it up…",

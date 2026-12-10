@@ -389,3 +389,26 @@ Validation: all translation JSON parsed, lint passed without warnings, 36/36
 tests passed, `git diff --check` passed, and the webpack production build
 generated all 665 static pages. Interactive tooltip, horizontal-scroll, and
 day-selection review remain manual browser QA.
+
+## Earthquake agent side drawer — 2026-12-10
+
+Moved the optional AI agent out of the main report flow on both the live demo
+and Charts & exports routes.
+
+- A fixed, localized chat launcher opens the agent in a right-side modal
+  drawer, keeping the earthquake feed, map, charts, and tables visually primary.
+- The native `dialog` element supplies focus trapping, Escape-to-close, modal
+  semantics, and focus return to the launcher. A visible close control and
+  labelled backdrop are included.
+- The drawer uses the existing agent instance and settings, so questions,
+  answers, tool steps, provider choice, and in-memory credentials persist while
+  it is opened and closed.
+- Mobile uses a full-width drawer and icon-only launcher with an accessible
+  name. Long conversations scroll independently and settings remain a readable
+  single column.
+- Agent filter actions still update the underlying data view without changing
+  its query validation or tool boundaries.
+
+Validation: all six translation files parsed, lint and 36/36 tests passed, and
+`git diff --check` passed. Native-dialog interaction, mobile sizing, and focus
+return still require manual browser QA.

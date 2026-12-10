@@ -49,7 +49,11 @@ function summarise(step: Step, rows: (n: number) => string): string {
   }
 }
 
-export function AskBox({ regions, onShow }: { regions: string[]; onShow: (f: Filter) => void }) {
+export function AskBox({ regions, onShow, embedded = false }: {
+  regions: string[];
+  onShow: (f: Filter) => void;
+  embedded?: boolean;
+}) {
   const t = useTranslations("ask");
   const locale = useLocale();
   const [settings, setSettings] = useState<Stored>(load);
@@ -98,8 +102,8 @@ export function AskBox({ regions, onShow }: { regions: string[]; onShow: (f: Fil
     }
   }
 
-  return (
-    <Panel level={2} title={t("title")} note={t("note")}>
+  const content = (
+    <>
       <form
         className={styles.form}
         onSubmit={(e) => {
@@ -208,6 +212,9 @@ export function AskBox({ regions, onShow }: { regions: string[]; onShow: (f: Fil
         </label>
         <p className={styles.help}>{settings.provider === "ollama" ? t("ollamaHelp") : t("privacy")}</p>
       </details>
-    </Panel>
+    </>
   );
+
+  if (embedded) return <div className={styles.embedded}>{content}</div>;
+  return <Panel level={2} title={t("title")} note={t("note")}>{content}</Panel>;
 }

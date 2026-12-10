@@ -97,6 +97,8 @@
  },
  "ask": {
   "title": "Magtanong sa earthquake agent",
+  "launcher": "Magtanong sa agent",
+  "close": "Isara ang earthquake agent",
   "placeholder": "hal. Anong taon ang may pinakamaraming lindol sa Pilipinas?",
   "button": "Itanong",
   "working": "Hinahanap…",

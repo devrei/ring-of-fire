@@ -97,6 +97,8 @@
  },
  "ask": {
   "title": "Pregunta al agente de terremotos",
+  "launcher": "Preguntar al agente",
+  "close": "Cerrar el agente de terremotos",
   "placeholder": "p. ej., ¿Qué año tuvo más terremotos en Filipinas?",
   "button": "Preguntar",
   "working": "Buscando…",

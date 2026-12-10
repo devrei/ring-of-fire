@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -9,6 +8,7 @@ import { regionName } from "@/lib/names";
 import { agentRegions, REGION_COUNTS_SQL, type RegionCount } from "@/lib/regions";
 import { useQuery } from "@/lib/useQuery";
 
+import { AgentDrawer } from "./AgentDrawer";
 import { DataWorkbench } from "./DataWorkbench";
 import { CalendarHeatmap } from "./CalendarHeatmap";
 import { FilterChips } from "./FilterChips";
@@ -17,8 +17,6 @@ import { RegionPicker } from "./RegionPicker";
 import styles from "./ChartsExplorer.module.css";
 import { TopRegions } from "./TopRegions";
 import { Panel } from "./ui/Panel";
-
-const AskBox = dynamic(() => import("./AskBox").then((module) => module.AskBox), { ssr: false });
 
 export function ChartsExplorer() {
   const t = useTranslations("chartsPage");
@@ -33,7 +31,7 @@ export function ChartsExplorer() {
 
   return (
     <div className={styles.stack}>
-      {regions.status === "done" && <AskBox regions={agentRegions(rows)} onShow={setFilter} />}
+      {regions.status === "done" && <AgentDrawer regions={agentRegions(rows)} onShow={setFilter} />}
 
       <Panel level={2} title={t("filtersTitle")} note={t("filtersNote")}>
         <div className={styles.filterBar}>
