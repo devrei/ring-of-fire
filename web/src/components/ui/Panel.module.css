@@ -1,0 +1,28 @@
+/* The bordered card every section of the page sits in. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface-1);
+}
+
+/* A panel whose content runs to the edges (the map). */
+.flush {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+
+.title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.note {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}

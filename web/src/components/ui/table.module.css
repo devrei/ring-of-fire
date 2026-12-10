@@ -1,0 +1,70 @@
+/* Data tables: the largest quakes, the impact table and every chart's table view. */
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  font-size: var(--text-sm);
+  border-collapse: collapse;
+}
+
+.table th {
+  padding-block: var(--space-2);
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-align: start;
+}
+
+.table td {
+  padding-block: var(--space-2);
+}
+
+.table tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+/* Numbers line up on the end edge and use same-width digits.
+   ".table .num" outranks ".table th", so number headers line up too. */
+.table .num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The column's headline number, e.g. magnitude or deaths. */
+.strong {
+  font-weight: 600;
+}
+
+/* A gap before a column, on the reading-start side (right side in Arabic). */
+.gap {
+  padding-inline-start: var(--space-6);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* "Loading…" or an error, shown where the table will be. */
+.status {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* A link in a cell: a quiet underline that darkens on hover. */
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
