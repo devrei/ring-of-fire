@@ -1,0 +1,79 @@
+.toolbar,
+.actions,
+.formats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.toolbar {
+  justify-content: space-between;
+}
+
+.formats {
+  padding: var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface-0);
+}
+
+.formats button,
+.actions button {
+  min-height: var(--control-height);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.formats button[aria-pressed="true"] {
+  background: var(--text-primary);
+  color: var(--surface-1);
+}
+
+.actions button {
+  border: 1px solid var(--line);
+  background: var(--surface-1);
+}
+
+.actions button:hover {
+  background: var(--hover);
+}
+
+.actions button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.formats button:focus-visible,
+.actions button:focus-visible,
+.code:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+.summary {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.notice {
+  min-height: 1.4em;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.code {
+  max-height: 32rem;
+  overflow: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface-0);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  white-space: pre;
+}
