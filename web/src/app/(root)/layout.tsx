@@ -1,13 +1,23 @@
-// The site's front door ("/") only sends visitors on to the English pages.
-// Each language has its own root layout under [locale].
-export default function RootRedirectLayout({ children }: { children: React.ReactNode }) {
-  const target = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/en/`;
+import "../globals.css";
+
+import type { Metadata } from "next";
+import { Geist } from "next/font/google";
+
+import { ThemeBoot } from "@/components/ThemeBoot";
+
+const geist = Geist({ variable: "--font-latin", subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  title: "Ring of Fire — explore the world's earthquakes",
+  description:
+    "Explore earthquakes since 2000 through an interactive globe, regional charts, impact data, and a data-grounded AI agent.",
+};
+
+export default function RootLandingLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <meta httpEquiv="refresh" content={`0; url=${target}`} />
-      </head>
-      <body>{children}</body>
+    <html suppressHydrationWarning lang="en" className={`${geist.variable} h-full antialiased`}>
+      <head><ThemeBoot /></head>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }

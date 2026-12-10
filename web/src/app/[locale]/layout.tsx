@@ -7,6 +7,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { LANGUAGES, routing } from "@/i18n/routing";
+import { ThemeBoot } from "@/components/ThemeBoot";
 
 const latin = Geist({ variable: "--font-latin", subsets: ["latin"] });
 // One extra font per script; a page only links the one its language needs.
@@ -33,10 +34,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const script = scriptFonts[locale as keyof typeof scriptFonts];
   return (
     <html
+      suppressHydrationWarning
       lang={locale}
       dir={LANGUAGES[locale].dir}
       className={`${latin.variable} ${script?.variable ?? ""} h-full antialiased`}
     >
+      <head><ThemeBoot /></head>
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>

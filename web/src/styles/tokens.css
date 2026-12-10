@@ -29,7 +29,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     color-scheme: dark;
     --surface-0: #111111;
     --surface-1: #191919;
@@ -48,6 +48,26 @@
     --depth-2: #f47230;
     --depth-3: #b8460f;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-0: #111111;
+  --surface-1: #191919;
+  --text-primary: #efefef;
+  --text-secondary: #9c9c9c;
+  --line: #2c2c2c;
+  --grid: #262626;
+  --axis: #3d3d3d;
+  --hover: rgba(239, 239, 239, 0.07);
+  --series-1: #338ced;
+  --map-ocean: #0d1117;
+  --map-land: #20252d;
+  --map-border: #343b46;
+  --map-plate: #8a94a3;
+  --depth-1: #ffb07c;
+  --depth-2: #f47230;
+  --depth-3: #b8460f;
 }
 
 /* Type, spacing, shape: the same in light and dark. */

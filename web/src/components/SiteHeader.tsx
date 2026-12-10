@@ -1,0 +1,56 @@
+import Link from "next/link";
+
+import { LanguagePicker } from "./LanguagePicker";
+import styles from "./SiteHeader.module.css";
+import { ThemeControl } from "./ThemeControl";
+
+export type SiteSection = "home" | "reports" | "charts" | "countries" | "caseStudy";
+export type SiteLabels = {
+  navigation: string;
+  home: string;
+  reports: string;
+  charts: string;
+  countries: string;
+  caseStudy: string;
+};
+
+export function SiteHeader(props: {
+  locale: string;
+  active: SiteSection;
+  labels: SiteLabels;
+  theme: { label: string; system: string; light: string; dark: string };
+  languageLabel?: string;
+}) {
+  const { locale, active, labels } = props;
+  const links: { section: SiteSection; href: string; label: string }[] = [
+    { section: "home", href: "/", label: labels.home },
+    { section: "reports", href: `/${locale}/`, label: labels.reports },
+    { section: "charts", href: `/${locale}/charts/`, label: labels.charts },
+    { section: "countries", href: `/${locale}/countries/`, label: labels.countries },
+    { section: "caseStudy", href: "/docs/", label: labels.caseStudy },
+  ];
+  return (
+    <header className={styles.header}>
+      <div className={styles.top}>
+        <Link href="/" className={styles.brand} aria-label="Ring of Fire home">
+          <span className={styles.brandMark} aria-hidden="true" />
+          Ring of Fire
+        </Link>
+        <div className={styles.controls}>
+          <ThemeControl
+            label={props.theme.label}
+            labels={{ system: props.theme.system, light: props.theme.light, dark: props.theme.dark }}
+          />
+          {props.languageLabel && <LanguagePicker label={props.languageLabel} />}
+        </div>
+      </div>
+      <nav className={styles.nav} aria-label={labels.navigation}>
+        {links.map((link) => (
+          <Link key={link.section} href={link.href} aria-current={active === link.section ? "page" : undefined}>
+            {link.label}
+          </Link>
+        ))}
+      </nav>
+    </header>
+  );
+}
