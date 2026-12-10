@@ -20,6 +20,7 @@ import table from "./ui/table.module.css";
 export function CalendarHeatmap(props: {
   filter: Filter;
   onSelectDay: (day: string) => void;
+  onClearDates: () => void;
 }) {
   const t = useTranslations("calendar");
   const locale = useLocale();
@@ -53,12 +54,19 @@ export function CalendarHeatmap(props: {
   return (
     <Panel level={2} title={t("title")} note={t("note")}>
       <div className={styles.toolbar}>
-        <label>
-          <span>{t("year")}</span>
-          <select value={year} onChange={(event) => setYear(Number(event.target.value))}>
-            {years.map((value) => <option key={value}>{value}</option>)}
-          </select>
-        </label>
+        <div className={styles.yearControls}>
+          <label>
+            <span>{t("year")}</span>
+            <select value={year} onChange={(event) => setYear(Number(event.target.value))}>
+              {years.map((value) => <option key={value}>{value}</option>)}
+            </select>
+          </label>
+          {(props.filter.from || props.filter.to) && (
+            <button type="button" className={styles.back} onClick={props.onClearDates}>
+              <span aria-hidden="true">←</span> {t("backToYear")}
+            </button>
+          )}
+        </div>
         <div className={styles.legend} aria-label={t("legend")}>
           <span>{t("less")}</span>
           {[0, 1, 2, 3, 4].map((level) => (

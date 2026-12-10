@@ -373,6 +373,8 @@ area at `/{locale}/charts/`.
   counts.
 - The heatmap follows the shared region, magnitude, and date filters. Selecting
   an active day applies that date to every chart, table, preview, and export.
+  A localized Back to year view action clears only the date selection while
+  preserving the active region, magnitude, and calendar year.
 - Each active cell has a localized keyboard-focusable label with the full date,
   event count, strongest magnitude, and median depth.
 - A collapsible monthly table provides exact earthquake and active-day totals

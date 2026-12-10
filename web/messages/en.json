@@ -156,6 +156,7 @@
   "title": "Earthquakes by day",
   "note": "A calendar heatmap of the active selection. Select a day to filter every chart, table, and export to that date.",
   "year": "Calendar year",
+  "backToYear": "Back to year view",
   "legend": "Daily earthquake activity",
   "less": "Less",
   "more": "More",

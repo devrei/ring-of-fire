@@ -27,6 +27,7 @@ export function ChartsExplorer() {
   const [filter, setFilter] = useState<Filter>(DEFAULT_FILTER);
   const setRegion = (region: string | null) => setFilter((current) => ({ ...current, region }));
   const selectDay = (day: string) => setFilter((current) => ({ ...current, from: day, to: day }));
+  const clearDates = () => setFilter((current) => ({ ...current, from: null, to: null }));
   const regions = useQuery<RegionCount>(REGION_COUNTS_SQL);
   const rows = regions.status === "done" ? regions.rows : [];
 
@@ -45,7 +46,7 @@ export function ChartsExplorer() {
         <h2 id="chart-selection" className={styles.selectionTitle} aria-live="polite">
           {filter.region ? regionName(filter.region, locale) : tm("world")}
         </h2>
-        <CalendarHeatmap filter={filter} onSelectDay={selectDay} />
+        <CalendarHeatmap filter={filter} onSelectDay={selectDay} onClearDates={clearDates} />
         <div className={styles.grid}>
           <QuakesPerYear filter={filter} />
           <TopRegions filter={filter} onSelect={setRegion} />

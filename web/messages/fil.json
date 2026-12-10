@@ -156,6 +156,7 @@
   "title": "Mga lindol bawat araw",
   "note": "Calendar heatmap ng aktibong seleksyon. Pumili ng araw para i-filter ang lahat ng chart, table, at export.",
   "year": "Taon ng kalendaryo",
+  "backToYear": "Bumalik sa buong taon",
   "legend": "Araw-araw na aktibidad ng lindol",
   "less": "Mas kaunti",
   "more": "Mas marami",

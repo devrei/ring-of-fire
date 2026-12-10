@@ -156,6 +156,7 @@
   "title": "Terremotos por día",
   "note": "Mapa de calor del calendario para la selección activa. Elige un día para filtrar todos los gráficos, tablas y exportaciones.",
   "year": "Año del calendario",
+  "backToYear": "Volver a la vista anual",
   "legend": "Actividad sísmica diaria",
   "less": "Menos",
   "more": "Más",
