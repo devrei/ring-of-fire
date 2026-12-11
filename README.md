@@ -67,7 +67,8 @@ npm run dev
 
 Open the address printed by Next.js. The first download takes time and needs
 internet access to USGS and NOAA. The generated database and website data are
-not committed. Map layers are already included in the repository.
+not committed; the GitHub Pages workflow runs the same four Python steps on
+each deploy. Map layers are already included in the repository.
 
 To refresh the snapshot, run the four Python commands again before building or
 serving the site. The fetch step reuses historical yearly files and downloads

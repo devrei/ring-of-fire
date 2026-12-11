@@ -22,6 +22,26 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      # The data snapshot (web/public/data/) is not committed: build it here
+      # from USGS and NOAA, the same four steps as in the README.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked
+      # Finished years never change, so keep the yearly USGS files between
+      # deploys; fetch then downloads only missing years and the current one.
+      - uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: usgs-raw-${{ github.run_id }}
+          restore-keys: usgs-raw-
+      - name: Build the data snapshot
+        run: |
+          uv run --locked python -m ringfire.fetch
+          uv run --locked python -m ringfire.db
+          uv run --locked python -m ringfire.export
+          uv run --locked python -m ringfire.impact
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
