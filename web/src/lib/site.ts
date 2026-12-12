@@ -13,7 +13,7 @@ const OG_IMAGE = {
   url: "/images/og-image.jpg",
   width: 1200,
   height: 630,
-  alt: "Aerial view of rugged mountains meeting a Pacific coastline",
+  alt: "Ring of Fire: a globe of earthquakes tracing the Pacific Ring of Fire, with the line \"See where the Earth moves.\"",
 };
 
 // Open Graph wants language_TERRITORY.
