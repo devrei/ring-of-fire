@@ -89,9 +89,9 @@ BASE_PATH=/ring-of-fire SITE_URL=https://<user>.github.io/ring-of-fire npm run b
 In the explorer, open **Ask agent** and choose Anthropic, OpenAI, OpenRouter,
 or Ollama. Cloud providers require your own API key and may charge for use.
 The browser sends your question and tool results directly to the chosen
-provider. The key stays in browser memory unless you choose to remember it on
-the device. Ollama runs on your computer and requires its origin settings to
-allow the site.
+provider. The key stays only in browser memory while the page is open and is
+never persisted. Ollama runs on your computer and requires its origin settings
+to allow the site.
 
 Questions are limited to 100 characters and API keys to 256. Keys must also be
 non-empty and contain no whitespace; the provider checks whether a key is

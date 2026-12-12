@@ -4,7 +4,7 @@
 // computer) answers by calling this page's tools, and the page follows along.
 
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { LANGUAGES } from "@/i18n/routing";
 import type { Filter } from "@/lib/filter";
@@ -17,19 +17,7 @@ import styles from "./AskBox.module.css";
 import ui from "./ui/controls.module.css";
 import { Panel } from "./ui/Panel";
 
-const STORE = "ringfire.ai";
-
-type Stored = Settings & { remember: boolean };
-
-function load(): Stored {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORE) ?? "null") as Stored | null;
-    if (saved?.provider && PROVIDERS[saved.provider]) return { ...saved, remember: true };
-  } catch {
-    // nothing saved
-  }
-  return { provider: "anthropic", key: "", model: PROVIDERS.anthropic.model, remember: false };
-}
+const LEGACY_STORE = "ringfire.ai";
 
 function summarise(step: Step, rows: (n: number) => string): string {
   try {
@@ -49,7 +37,11 @@ export function AskBox({ regions, onShow, embedded = false }: {
 }) {
   const t = useTranslations("ask");
   const locale = useLocale();
-  const [settings, setSettings] = useState<Stored>(load);
+  const [settings, setSettings] = useState<Settings>({
+    provider: "anthropic",
+    key: "",
+    model: PROVIDERS.anthropic.model,
+  });
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
   const [answer, setAnswer] = useState<string | null>(null);
@@ -62,13 +54,12 @@ export function AskBox({ regions, onShow, embedded = false }: {
   const questionError = validateQuestion(question);
   const ready = settings.model.trim() !== "" && !keyError;
 
-  const update = (next: Partial<Stored>) => {
-    const s = { ...settings, ...next };
-    setSettings(s);
-    // The key is kept only in memory unless the visitor ticks "remember".
-    if (s.remember) localStorage.setItem(STORE, JSON.stringify(s));
-    else localStorage.removeItem(STORE);
-  };
+  useEffect(() => {
+    // Remove credentials saved by versions that offered persistent settings.
+    localStorage.removeItem(LEGACY_STORE);
+  }, []);
+
+  const update = (next: Partial<Settings>) => setSettings((current) => ({ ...current, ...next }));
 
   async function ask(q: string) {
     const invalidQuestion = validateQuestion(q);
@@ -219,10 +210,6 @@ export function AskBox({ regions, onShow, embedded = false }: {
             />
           </label>
         </div>
-        <label className={styles.remember}>
-          <input type="checkbox" checked={settings.remember} onChange={(e) => update({ remember: e.target.checked })} className={ui.checkbox} />
-          {t("remember")}
-        </label>
         <p className={styles.help}>{settings.provider === "ollama" ? t("ollamaHelp") : t("privacy")}</p>
       </details>
     </>
