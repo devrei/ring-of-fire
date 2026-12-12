@@ -114,6 +114,7 @@
   "key": "Clave de API",
   "model": "Modelo",
   "modelHint": "El nombre del modelo, como lo escribe tu proveedor",
+  "modelLimit": "Los nombres de modelo pueden tener como máximo {max} caracteres.",
   "privacy": "Tu clave se conserva solo en la memoria mientras esta página está abierta y solo se envía al proveedor que elijas. Este sitio no tiene servidor.",
   "ollamaHelp": "Ollama debe estar en marcha en este ordenador y permitir este sitio (configura OLLAMA_ORIGINS).",
   "failed": "No se pudo responder: {reason}",

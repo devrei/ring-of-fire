@@ -114,6 +114,7 @@
   "key": "API key",
   "model": "Model",
   "modelHint": "The model name, as your provider writes it",
+  "modelLimit": "Model names can be at most {max} characters.",
   "privacy": "Your key stays only in memory while this page is open and is sent only to the provider you choose. This site has no server.",
   "ollamaHelp": "Ollama must be running on this computer and allow this site (set OLLAMA_ORIGINS).",
   "failed": "Could not answer: {reason}",

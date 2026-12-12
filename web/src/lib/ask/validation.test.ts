@@ -2,7 +2,7 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
 import { startConversation } from "./providers.ts";
-import { validateKey, validateQuestion } from "./validation.ts";
+import { validateKey, validateModel, validateQuestion } from "./validation.ts";
 
 test("questions must contain text and at most 100 characters", () => {
   assert.equal(validateQuestion(" \n "), "empty");
@@ -23,11 +23,18 @@ test("providers requiring a key reject missing keys, whitespace and keys over 25
   assert.equal(validateKey("", false), null);
 });
 
+test("model names must contain text and be at most 128 characters", () => {
+  assert.equal(validateModel(" \n "), "empty");
+  assert.equal(validateModel("m".repeat(128)), null);
+  assert.equal(validateModel("m".repeat(129)), "tooLong");
+});
+
 test("invalid inputs cannot start a provider conversation", () => {
   const settings = { provider: "openai", key: "valid-key", model: "model" } as const;
   assert.throws(() => startConversation(settings, "", "x".repeat(101), []), /100 characters/);
   assert.throws(() => startConversation({ ...settings, key: "bad key" }, "", "Question?", []), /whitespace/);
   assert.throws(() => startConversation({ ...settings, key: "" }, "", "Question?", []), /key is required/);
   assert.throws(() => startConversation({ ...settings, key: "x".repeat(257) }, "", "Question?", []), /256 characters/);
+  assert.throws(() => startConversation({ ...settings, model: "m".repeat(129) }, "", "Question?", []), /128 characters/);
   assert.doesNotThrow(() => startConversation({ provider: "ollama", key: "", model: "model" }, "", "Question?", []));
 });

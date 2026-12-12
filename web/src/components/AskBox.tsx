@@ -10,7 +10,7 @@ import { LANGUAGES } from "@/i18n/routing";
 import type { Filter } from "@/lib/filter";
 import { askAgent, type Step } from "@/lib/ask/agent";
 import { PROVIDERS, type ProviderId, type Settings } from "@/lib/ask/providers";
-import { MAX_KEY_LENGTH, MAX_QUESTION_LENGTH, validateKey, validateQuestion } from "@/lib/ask/validation";
+import { MAX_KEY_LENGTH, MAX_MODEL_LENGTH, MAX_QUESTION_LENGTH, validateKey, validateModel, validateQuestion } from "@/lib/ask/validation";
 import { query } from "@/lib/quakes";
 
 import styles from "./AskBox.module.css";
@@ -51,8 +51,9 @@ export function AskBox({ regions, onShow, embedded = false }: {
   const provider = PROVIDERS[settings.provider];
   const keyError = validateKey(settings.key, provider.needsKey);
   const invalidKey = keyError === "whitespace" || keyError === "tooLong";
+  const modelError = validateModel(settings.model);
   const questionError = validateQuestion(question);
-  const ready = settings.model.trim() !== "" && !keyError;
+  const ready = !modelError && !keyError;
 
   useEffect(() => {
     // Remove credentials saved by versions that offered persistent settings.
@@ -108,6 +109,7 @@ export function AskBox({ regions, onShow, embedded = false }: {
         </label>
         <input
           id="question"
+          maxLength={MAX_QUESTION_LENGTH}
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder={t("placeholder")}
@@ -186,6 +188,7 @@ export function AskBox({ regions, onShow, embedded = false }: {
               <span className={ui.label}>{t("key")}</span>
               <input
                 type="password"
+                maxLength={MAX_KEY_LENGTH}
                 autoComplete="off"
                 value={settings.key}
                 onChange={(e) => update({ key: e.target.value })}
@@ -204,10 +207,14 @@ export function AskBox({ regions, onShow, embedded = false }: {
             <span className={ui.label}>{t("model")}</span>
             <input
               value={settings.model}
+              maxLength={MAX_MODEL_LENGTH}
               onChange={(e) => update({ model: e.target.value })}
               placeholder={t("modelHint")}
               className={ui.input}
+              aria-invalid={modelError === "tooLong"}
+              aria-describedby={modelError === "tooLong" ? "model-error" : undefined}
             />
+            {modelError === "tooLong" && <span id="model-error" className={styles.error}>{t("modelLimit", { max: MAX_MODEL_LENGTH })}</span>}
           </label>
         </div>
         <p className={styles.help}>{settings.provider === "ollama" ? t("ollamaHelp") : t("privacy")}</p>
