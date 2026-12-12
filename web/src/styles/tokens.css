@@ -12,6 +12,8 @@
   color-scheme: light;
   --surface-0: #f6f7f9;
   --surface-1: #ffffff;
+  /* Recessed fills: empty calendar days, loading placeholders. */
+  --surface-2: #eceef1;
   --text-primary: #191919;
   --text-secondary: #5f5f5f;
   --line: #e3e5e8;
@@ -33,6 +35,7 @@
     color-scheme: dark;
     --surface-0: #111111;
     --surface-1: #191919;
+    --surface-2: #262626;
     --text-primary: #efefef;
     --text-secondary: #9c9c9c;
     --line: #2c2c2c;
@@ -54,6 +57,7 @@
   color-scheme: dark;
   --surface-0: #111111;
   --surface-1: #191919;
+  --surface-2: #262626;
   --text-primary: #efefef;
   --text-secondary: #9c9c9c;
   --line: #2c2c2c;
