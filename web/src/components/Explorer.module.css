@@ -1,3 +1,10 @@
+/* The map or feed panel, the selection and the charts, stacked. */
+.explorer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
 /* "Philippines" (or "World") above the charts, with the filter chips. */
 .selection {
   display: flex;

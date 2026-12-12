@@ -26,7 +26,7 @@ export function Explorer() {
   const regions = useRegions();
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className={styles.explorer}>
       {regions.loaded && <AgentDrawer regions={regions.forAgent} onShow={setFilter} />}
 
       <ExplorerViewPanel

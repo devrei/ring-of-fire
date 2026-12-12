@@ -270,5 +270,5 @@ export function QuakeMap(props: {
   }, [focus, region]);
 
   if (!canDraw) return <p className={styles.unavailable}>{t("unavailable")}</p>;
-  return <div ref={box} className="h-full w-full" role="img" aria-label={focus?.ariaLabel ?? t("aria")} />;
+  return <div ref={box} className={styles.map} role="img" aria-label={focus?.ariaLabel ?? t("aria")} />;
 }

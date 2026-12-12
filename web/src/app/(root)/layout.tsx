@@ -19,9 +19,9 @@ export const metadata: Metadata = pageMetadata({
 
 export default function RootLandingLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html suppressHydrationWarning lang="en" className={`${geist.variable} h-full antialiased`}>
+    <html suppressHydrationWarning lang="en" className={geist.variable}>
       <head><ThemeBoot /></head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

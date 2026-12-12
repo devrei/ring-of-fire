@@ -38,10 +38,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       suppressHydrationWarning
       lang={locale}
       dir={LANGUAGES[locale].dir}
-      className={`${latin.variable} ${script?.variable ?? ""} h-full antialiased`}
+      className={`${latin.variable} ${script?.variable ?? ""}`}
     >
       <head><ThemeBoot /></head>
-      <body className="min-h-full flex flex-col">
+      <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

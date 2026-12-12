@@ -12,14 +12,6 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   basePath,
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 // next-intl finds the translations for each language via src/i18n/request.ts.

@@ -1,12 +1,8 @@
-@import "tailwindcss";
+@import "../styles/reset.css";
 @import "../styles/tokens.css";
 @import "../styles/base.css";
 
 /*
- * Tailwind is kept for small layout glue only (flex, grid, gap on page
- * wrappers). How each component looks lives in its own .module.css.
+ * Page-wide styles only. How each component looks lives in its own
+ * .module.css file next to it.
  */
-
-@theme inline {
-  --font-sans: var(--font-latin);
-}
