@@ -46,17 +46,12 @@ export function ExplorerViewPanel(props: {
         </div>
         <div className={styles.controls}>
           <div className={styles.viewSwitch} role="group" aria-label={tv("label")}>
-            <button
-              type="button"
-              className={styles.mapCta}
-              aria-pressed={view === "map"}
-              onClick={() => onViewChange("map")}
-            >
-              {tv("map")}
-              <MapIcon />
-            </button>
             <button type="button" aria-pressed={view === "feed"} onClick={() => onViewChange("feed")}>
               {tv("feed")}
+            </button>
+            <button type="button" aria-pressed={view === "map"} onClick={() => onViewChange("map")}>
+              {tv("map")}
+              <MapIcon />
             </button>
           </div>
           <RegionPicker id="region" region={filter.region} regions={regions} onChange={onSelectRegion} />
