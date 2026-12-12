@@ -9,6 +9,7 @@ import { formatDateTime, formatNumber, placeName, regionName } from "@/lib/names
 import { useQuery } from "@/lib/useQuery";
 
 import styles from "./EarthquakeFeed.module.css";
+import { FeedSkeleton } from "./ui/Skeleton";
 
 type Row = {
   id: string;
@@ -29,7 +30,7 @@ export function EarthquakeFeed(props: { filter: Filter; onSelectRegion: (region:
   const locale = useLocale();
   const q = useQuery<Row>(earthquakeFeedQuery(filter, limit));
 
-  if (q.status === "loading") return <p className={styles.status}>{t("loading")}</p>;
+  if (q.status === "loading") return <FeedSkeleton label={t("loading")} />;
   if (q.status === "error") return <p className={styles.status}>{t("error", { message: q.message })}</p>;
 
   const total = q.rows[0]?.total ?? 0;

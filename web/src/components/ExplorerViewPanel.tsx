@@ -12,6 +12,7 @@ import styles from "./ExplorerViewPanel.module.css";
 import { DEPTH_BANDS } from "./mapBands";
 import { RegionPicker } from "./RegionPicker";
 import { Panel, panelStyles } from "./ui/Panel";
+import { MapSkeleton } from "./ui/Skeleton";
 
 // MapLibre requires WebGL, so only the Map branch crosses this browser-only boundary.
 const QuakeMap = dynamic(() => import("./QuakeMap").then((module) => module.QuakeMap), {
@@ -21,7 +22,7 @@ const QuakeMap = dynamic(() => import("./QuakeMap").then((module) => module.Quak
 
 function MapLoading() {
   const t = useTranslations("map");
-  return <div className={styles.mapLoading}>{t("loading")}</div>;
+  return <MapSkeleton label={t("loading")} />;
 }
 
 export function ExplorerViewPanel(props: {

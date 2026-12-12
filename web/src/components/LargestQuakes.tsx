@@ -8,6 +8,7 @@ import { useQuery } from "@/lib/useQuery";
 
 import { Panel } from "./ui/Panel";
 import table from "./ui/table.module.css";
+import { TableSkeleton } from "./ui/Skeleton";
 
 type Row = { day: string; mag: number; depth: number; place: string };
 
@@ -23,7 +24,7 @@ export function LargestQuakes({ filter }: { filter: Filter }) {
   `);
   return (
     <Panel title={filter.region ? t("titleIn", { region: regionName(filter.region, locale) }) : t("title")}>
-      {q.status === "loading" && <p className={table.status}>{tc("loading")}</p>}
+      {q.status === "loading" && <TableSkeleton label={tc("loading")} rows={10} />}
       {q.status === "error" && <p className={table.status}>{tc("error", { message: q.message })}</p>}
       {q.status === "done" && (
         <div className={table.scroll}>

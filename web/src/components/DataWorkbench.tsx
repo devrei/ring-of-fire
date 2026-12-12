@@ -21,6 +21,7 @@ import { useQuery } from "@/lib/useQuery";
 import styles from "./DataWorkbench.module.css";
 import { Panel } from "./ui/Panel";
 import table from "./ui/table.module.css";
+import { TableSkeleton } from "./ui/Skeleton";
 
 type PreviewRow = ExportRow & { total: number };
 type Format = "table" | "json" | "csv";
@@ -97,7 +98,7 @@ export function DataWorkbench(props: Props) {
 
   return (
     <Panel level={2} title={t("title")} note={t("note")}>
-      {result.status === "loading" && <p className={table.status}>{t("loading")}</p>}
+      {result.status === "loading" && <TableSkeleton label={t("loading")} columns={6} />}
       {result.status === "error" && <p className={table.status}>{t("error", { message: result.message })}</p>}
       {result.status === "done" && (
         <>

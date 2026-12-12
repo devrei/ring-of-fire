@@ -15,6 +15,7 @@ import { useQuery } from "@/lib/useQuery";
 
 import styles from "./CalendarHeatmap.module.css";
 import { Panel } from "./ui/Panel";
+import { CalendarSkeleton } from "./ui/Skeleton";
 import table from "./ui/table.module.css";
 
 export function CalendarHeatmap(props: {
@@ -76,7 +77,7 @@ export function CalendarHeatmap(props: {
         </div>
       </div>
 
-      {result.status === "loading" && <p className={styles.message}>{t("loading")}</p>}
+      {result.status === "loading" && <CalendarSkeleton label={t("loading")} />}
       {result.status === "error" && <p className={styles.message}>{t("error", { message: result.message })}</p>}
       {result.status === "done" && (
         <>

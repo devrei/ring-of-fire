@@ -8,6 +8,7 @@ import { formatNumber } from "@/lib/names";
 import styles from "./ChartCard.module.css";
 import { Panel } from "./ui/Panel";
 import table from "./ui/table.module.css";
+import { ChartSkeleton } from "./ui/Skeleton";
 
 /**
  * The frame every chart sits in: a title that names what is plotted, a
@@ -28,8 +29,8 @@ export function ChartCard(props: {
   return (
     <Panel title={title} note={note}>
       {/* Charts keep left-to-right time and axes in every language, Arabic included. */}
-      <div className={styles.plot} dir="ltr" aria-hidden={status === "done" ? undefined : true}>
-        {status === "loading" && <div className={styles.message}>{t("loading")}</div>}
+      <div className={styles.plot} dir="ltr">
+        {status === "loading" && <ChartSkeleton label={t("loading")} />}
         {status === "error" && <div className={styles.message}>{t("error", { message: error ?? "" })}</div>}
         {status === "done" && children}
       </div>

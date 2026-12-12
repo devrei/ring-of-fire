@@ -11,6 +11,7 @@ import { formatDate, formatNumber, formatUsd, placeName } from "@/lib/names";
 
 import { Panel } from "./ui/Panel";
 import table from "./ui/table.module.css";
+import { TableSkeleton } from "./ui/Skeleton";
 
 type Impact = {
   usgs_id: string;
@@ -44,7 +45,7 @@ export function ImpactTable() {
   return (
     <Panel title={t("title")} note={t("note")}>
       {error && <p className={table.status}>{tc("error", { message: error })}</p>}
-      {!rows && !error && <p className={table.status}>{tc("loading")}</p>}
+      {!rows && !error && <TableSkeleton label={tc("loading")} rows={10} columns={6} />}
       {rows && (
         <div className={table.scroll}>
           <table className={table.table}>

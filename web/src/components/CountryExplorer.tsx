@@ -13,6 +13,7 @@ import { useQuery } from "@/lib/useQuery";
 import { DataWorkbench } from "./DataWorkbench";
 import styles from "./CountryExplorer.module.css";
 import { Panel } from "./ui/Panel";
+import { MapSkeleton, StatsSkeleton } from "./ui/Skeleton";
 
 const QuakeMap = dynamic(() => import("./QuakeMap").then((module) => module.QuakeMap), {
   ssr: false,
@@ -21,7 +22,7 @@ const QuakeMap = dynamic(() => import("./QuakeMap").then((module) => module.Quak
 
 function CountryMapLoading() {
   const t = useTranslations("map");
-  return <div className={styles.loading}>{t("loading")}</div>;
+  return <MapSkeleton label={t("loading")} />;
 }
 
 type Summary = { events: number; strongest: number; median_depth: number; latest: string };
@@ -66,7 +67,7 @@ export function CountryExplorer({ country }: { country: Country }) {
           </label>
         </div>
 
-        {summary.status === "loading" && <p className={styles.loading}>{t("loading")}</p>}
+        {summary.status === "loading" && <StatsSkeleton label={t("loading")} />}
         {summary.status === "error" && <p className={styles.loading}>{t("error", { message: summary.message })}</p>}
         {summary.status === "done" && summary.rows[0] && (
           <dl className={styles.stats}>

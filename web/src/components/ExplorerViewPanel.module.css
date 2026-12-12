@@ -66,14 +66,6 @@
   background: var(--surface-0);
 }
 
-.mapLoading {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  color: var(--text-secondary);
-  font-size: var(--text-sm);
-}
-
 .legend {
   display: flex;
   flex-wrap: wrap;
