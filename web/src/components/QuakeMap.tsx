@@ -8,13 +8,15 @@ import "maplibre-gl/dist/maplibre-gl.css";
 
 import maplibregl from "maplibre-gl";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { CATALOGUE_MIN_MAG, type Filter, isWorld, WORLD } from "@/lib/filter";
 import { formatDate, formatNumber, placeName } from "@/lib/names";
 import { query } from "@/lib/quakes";
 import { regionMatches, regionMembers, UNITED_STATES_REGION } from "@/lib/regions";
 import { sqlText } from "@/lib/sql";
+
+import styles from "./QuakeMap.module.css";
 
 type QuakeRow = { lon: number; lat: number; mag: number; depth: number; region: string; place: string; day: string };
 
@@ -26,6 +28,20 @@ const US_CAMERA = { center: [-130, 45] as [number, number], zoom: 2 };
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const geo = (name: string) => new URL(`${base}/geo/${name}`, window.location.href).href;
 const cssVar = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+/**
+ * Whether the browser can draw the map. MapLibre needs WebGL and throws
+ * without it (switched off, blocked by policy, or an old graphics driver),
+ * which would take the whole page down with it.
+ */
+function webglAvailable(): boolean {
+  try {
+    const canvas = document.createElement("canvas");
+    return Boolean(canvas.getContext("webgl2") ?? canvas.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
 
 /**
  * A MapLibre expression that is true for quakes inside the filter: the map's
@@ -94,6 +110,8 @@ export function QuakeMap(props: {
   const t = useTranslations("map");
   const tp = useTranslations("place");
   const locale = useLocale();
+  // The map only renders in the browser (it is loaded with ssr: false), so this can check right away.
+  const [canDraw] = useState(webglAvailable);
   const select = useRef(onSelect);
   // The map's event handlers are set up once; they read the latest text through this ref.
   const text = useRef({ t, tp, locale });
@@ -104,6 +122,7 @@ export function QuakeMap(props: {
   }, [filter.region, onSelect, t, tp, locale]);
 
   useEffect(() => {
+    if (!canDraw) return;
     const m = new maplibregl.Map({
       container: box.current!,
       ...WORLD_CAMERA,
@@ -222,7 +241,7 @@ export function QuakeMap(props: {
       window.removeEventListener("themechange", recolour);
       m.remove();
     };
-  }, [focus]);
+  }, [canDraw, focus]);
 
   // Drill-down: fade quakes outside the filter; fly to the region, if one is chosen.
   const region = filter.region;
@@ -250,5 +269,6 @@ export function QuakeMap(props: {
     else m.once("idle", fly);
   }, [focus, region]);
 
+  if (!canDraw) return <p className={styles.unavailable}>{t("unavailable")}</p>;
   return <div ref={box} className="h-full w-full" role="img" aria-label={focus?.ariaLabel ?? t("aria")} />;
 }

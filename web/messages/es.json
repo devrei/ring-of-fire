@@ -21,6 +21,7 @@
   "world": "Todo el mundo",
   "showWorld": "Ver todo el mundo",
   "loading": "Cargando el globo…",
+  "unavailable": "El mapa necesita WebGL, que este navegador tiene desactivado. El listado, los gráficos y las tablas siguen funcionando.",
   "aria": "Globo con los terremotos de magnitud 5 o más desde 2000, coloreados por profundidad, con los límites de las placas tectónicas",
   "legend": "Leyenda del mapa",
   "shallow": "Superficiales, 0–70 km",

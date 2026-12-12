@@ -1,0 +1,12 @@
+/* Shown in the map's place when the browser cannot draw it (no WebGL). */
+.unavailable {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: var(--space-6);
+  background: var(--surface-1);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  text-align: center;
+  text-wrap: balance;
+}

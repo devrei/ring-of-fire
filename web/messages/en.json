@@ -21,6 +21,7 @@
   "world": "Whole world",
   "showWorld": "Show whole world",
   "loading": "Loading the globe…",
+  "unavailable": "The map needs WebGL, which this browser has turned off. The feed, charts and tables still work.",
   "aria": "Globe of earthquakes of magnitude 5 and above since 2000, coloured by depth, with tectonic plate boundaries",
   "legend": "Map legend",
   "shallow": "Shallow, 0–70 km",

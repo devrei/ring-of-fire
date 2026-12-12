@@ -21,6 +21,7 @@
   "world": "Buong mundo",
   "showWorld": "Ipakita ang buong mundo",
   "loading": "Nilo-load ang globo…",
+  "unavailable": "Kailangan ng mapa ang WebGL, na naka-off sa browser na ito. Gumagana pa rin ang feed, mga chart at mga talahanayan.",
   "aria": "Globo ng mga lindol na magnitude 5 pataas mula 2000, may kulay ayon sa lalim, kasama ang mga hangganan ng tectonic plate",
   "legend": "Paliwanag ng mapa",
   "shallow": "Mababaw, 0–70 km",
