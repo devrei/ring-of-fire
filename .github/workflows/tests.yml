@@ -23,3 +23,17 @@ jobs:
         working-directory: web
       - run: npm test
         working-directory: web
+      - run: npm run lint
+        working-directory: web
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: npm run test:e2e
+        working-directory: web
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: web/playwright-report/
+          retention-days: 30

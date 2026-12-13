@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test --experimental-strip-types --no-warnings src/lib/*.test.ts src/lib/ask/*.test.ts"
+    "test": "node --test --experimental-strip-types --no-warnings src/lib/*.test.ts src/lib/ask/*.test.ts",
+    "pretest:e2e": "node scripts/prepare-e2e-data.mjs && npm run build -- --webpack",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@duckdb/duckdb-wasm": "^1.33.1-dev57.0",
@@ -19,6 +21,7 @@
     "recharts": "^3.11.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
