@@ -4,6 +4,8 @@ Explore earthquakes around the world using real USGS data. Ring of Fire turns
 the catalogue into an interactive, multilingual website that runs queries in
 your browser without an application server.
 
+**See it:** [explore the live earthquake catalogue](https://devrei.github.io/ring-of-fire/).
+
 ![Earthquake feed showing USGS events in the United States](docs/explorer.png)
 
 ## What it does
