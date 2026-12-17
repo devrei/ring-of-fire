@@ -31,7 +31,7 @@ jobs:
       - run: uv sync --locked
       # Finished years never change, so keep the yearly USGS files between
       # deploys; fetch then downloads only missing years and the current one.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: data/raw
           key: usgs-raw-${{ github.run_id }}
