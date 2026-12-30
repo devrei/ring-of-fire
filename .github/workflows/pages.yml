@@ -42,7 +42,7 @@ jobs:
           uv run --locked python -m ringfire.db
           uv run --locked python -m ringfire.export
           uv run --locked python -m ringfire.impact
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
