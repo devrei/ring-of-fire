@@ -14,7 +14,7 @@
   "dependencies": {
     "@duckdb/duckdb-wasm": "^1.33.1-dev57.0",
     "maplibre-gl": "^6.23.1",
-    "next": "16.5.1",
+    "next": "16.5.3",
     "next-intl": "^4.17.5",
     "react": "19.3.1",
     "react-dom": "19.3.1",
